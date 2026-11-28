@@ -624,8 +624,27 @@
     @apply mt-fluid-xs text-2xl leading-tight;
   }
 
-  .artist-card:hover .artist-card__name {
-    @apply underline;
+  /* The name rolls over to a gold copy of itself (same Being face and size,
+     not the nav's caps) while the card is hovered or focused. Room below the
+     line keeps descenders inside the clip. */
+  .artist-card__name .nav-roll {
+    @apply justify-items-start pb-1;
+  }
+
+  .artist-card__name .nav-roll > * {
+    line-height: inherit;
+  }
+
+  .artist-card__name .nav-roll__copy {
+    @apply font-[inherit] tracking-normal normal-case;
+  }
+
+  .artist-card:is(:hover, :focus-visible) .nav-roll > .nav-roll__label {
+    translate: 0 -110%;
+  }
+
+  .artist-card:is(:hover, :focus-visible) .nav-roll > .nav-roll__copy {
+    translate: 0 0;
   }
 
   .artist-card__meta {
@@ -745,8 +764,14 @@
     @apply font-medium;
   }
 
-  .featured-work__link:hover .featured-work__title {
-    @apply underline;
+  /* Hover and focus turn the title gold (the nav's accent-text), no
+     underline. */
+  .featured-work__title {
+    transition: color var(--duration-base) var(--ease-out);
+  }
+
+  .featured-work__link:is(:hover, :focus-visible) .featured-work__title {
+    @apply text-accent-text;
   }
 
   .featured-work__meta {

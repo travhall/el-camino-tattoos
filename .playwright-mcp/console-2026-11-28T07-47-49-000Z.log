@@ -465,3 +465,19 @@ Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ 
 [38482979ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
 [38503669ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
 [38505588ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38695731ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38695772ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38696049ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38696088ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38705399ms] [LOG] [Fast Refresh] done in 9312ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38705437ms] [LOG] [Fast Refresh] done in 9312ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38705502ms] [LOG] [Fast Refresh] done in 9312ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38705722ms] [LOG] [Fast Refresh] done in 9312ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38705959ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38705975ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38709262ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38709268ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38712339ms] [WARNING] Image with src "/images/pieces/crawling-panther/image.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38722835ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38722841ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777

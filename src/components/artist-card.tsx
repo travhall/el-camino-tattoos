@@ -28,7 +28,16 @@ export function ArtistCard({
           <PhotoPlaceholder />
         )}
       </div>
-      <Heading className="artist-card__name">{artist.name}</Heading>
+      {/* Rolls over to a gold copy while the card is hovered or focused, as
+          the nav does (.nav-roll); the copy is hidden from assistive tech. */}
+      <Heading className="artist-card__name">
+        <span className="nav-roll">
+          <span className="nav-roll__label">{artist.name}</span>
+          <span className="nav-roll__copy" aria-hidden="true">
+            {artist.name}
+          </span>
+        </span>
+      </Heading>
       {artist.specialties.length > 0 && (
         <p className="artist-card__meta">{artist.specialties.join(", ")}</p>
       )}
