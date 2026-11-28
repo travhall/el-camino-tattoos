@@ -51,7 +51,7 @@
   --color-button-secondary-fg: var(--button-secondary-fg);
   --color-button-secondary-hover: var(--button-secondary-hover);
   --color-link-text: var(--link-text);
-  --color-link-underline: var(--link-underline);
+  --color-link-hover: var(--link-hover);
   --color-nav-current: var(--nav-current);
   --color-chip-border: var(--chip-border);
   --color-chip-hover: var(--chip-hover);

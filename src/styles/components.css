@@ -410,10 +410,10 @@
     @apply border-transparent bg-transparent text-foreground not-disabled:not-aria-disabled:hover:bg-hover;
   }
 
-  /* Text-only action: reads as a link (same gold underline as .link) but keeps
-     the 44px hit area. No fill, so there is no hover fill either. */
+  /* Text-only action: reads as a link (.link: navy and bold) but
+     keeps the 44px hit area. No fill, so there is no hover fill either. */
   .button--link {
-    @apply border-transparent bg-transparent px-0 text-link-text underline decoration-link-underline decoration-2 underline-offset-4 not-disabled:not-aria-disabled:hover:bg-transparent not-disabled:not-aria-disabled:hover:no-underline;
+    @apply border-transparent bg-transparent px-0 font-bold text-link-text decoration-1 underline-offset-4 not-disabled:not-aria-disabled:hover:bg-transparent not-disabled:not-aria-disabled:hover:text-link-hover not-disabled:not-aria-disabled:hover:underline;
   }
 
   /* Optional line icon. It moves on hover and keyboard focus only while the
@@ -1572,11 +1572,12 @@
       backwards;
   }
 
-  /* Scroll entrances: hidden until played. */
+  /* Scroll entrances: hidden until played ("shown" skips the entrance after
+     a slow first load already showed everything; see markScriptsReady). */
   :is(
     html[data-js] .reveal-on-view,
     .reveal-on-view[data-reveal="pending"]
-  ):not([data-reveal="play"]) {
+  ):not([data-reveal="play"], [data-reveal="shown"]) {
     & .filmstrip__frame,
     & .artists-teaser__photo {
       clip-path: inset(0 0 100% 0 round var(--reveal-radius, 0));

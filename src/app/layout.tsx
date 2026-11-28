@@ -8,7 +8,8 @@ import { fontClasses } from "@/lib/fonts";
  * Marks <html data-js> before the first paint, so scroll entrances
  * (RevealOnView) can hold their parts hidden without a flash. If no
  * RevealOnView has mounted after 4s (scripts failed), the mark comes off and
- * everything shows.
+ * everything shows. If scripts turn up after that, markScriptsReady
+ * (src/lib/scripts-ready.ts) puts the mark back for later navigations.
  */
 const revealScript = `document.documentElement.dataset.js="";setTimeout(function(){if(!window.__revealReady)delete document.documentElement.dataset.js},4000)`;
 

@@ -146,7 +146,7 @@ const roleGroups = [
         note: "UI: secondary button, hovered",
       },
       { name: "link-text", note: "UI: link text" },
-      { name: "link-underline", note: "UI: link underline" },
+      { name: "link-hover", note: "UI: link hover" },
       { name: "nav-current", note: "UI: current nav indicator" },
       { name: "chip-border", note: "UI: filter chip edge" },
       { name: "chip-hover", note: "UI: filter chip, hovered" },

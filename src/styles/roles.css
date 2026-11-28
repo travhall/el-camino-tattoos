@@ -62,7 +62,9 @@
  * hover does). Recolor the button here, not by changing a role.
  *   button-primary-* ..... bg, fg (label), hover, border (3:1 edge)
  *   button-secondary-* ... border, fg, hover
- *   link-* ............... text, underline
+ *   link-* ............... text, hover: pale navy plus bold weight, no
+ *                          resting underline (the gold underline belongs to
+ *                          nav-current). Navy is shared with the focus ring.
  *   nav-current .......... indicator under the current nav item
  *   chip-* ............... border, hover, selected-bg, selected-fg,
  *                          selected-border, selected-mark (the radio dot).
@@ -123,8 +125,8 @@
   --button-secondary-border: var(--outline);
   --button-secondary-fg: var(--foreground);
   --button-secondary-hover: var(--hover);
-  --link-text: var(--foreground);
-  --link-underline: var(--accent-mark);
+  --link-text: var(--navy-300);
+  --link-hover: var(--navy-200);
   --nav-current: var(--accent-mark);
   --chip-border: var(--outline);
   --chip-hover: var(--hover);

@@ -61,7 +61,14 @@
     @apply whitespace-pre-line;
   }
 
+  /* Links are set apart by colour (pale navy) and weight (bold), not an
+     underline: the gold underline means "you are here" in the nav and footer,
+     so a link must not look like one. Colour plus a non-colour cue (weight)
+     meets WCAG 1.4.1; hover and focus lighten it and add a hairline
+     underline. Every .link today stands on its own or beside a single word
+     ("by Ty"); a link in long running prose should keep a resting underline
+     too. */
   .link {
-    @apply text-link-text underline decoration-link-underline decoration-2 underline-offset-4 hover:no-underline;
+    @apply font-bold text-link-text decoration-1 underline-offset-4 transition-colors duration-(--duration-fast) hover:text-link-hover hover:underline focus-visible:text-link-hover focus-visible:underline;
   }
 }

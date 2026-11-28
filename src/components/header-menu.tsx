@@ -8,6 +8,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { markScriptsReady } from "@/lib/scripts-ready";
 
 // True once hydrated (false in the server HTML), without an effect.
 const noop = () => () => {};
@@ -43,6 +44,13 @@ export function HeaderMenu({ children }: { children: React.ReactNode }) {
   const toggle = useRef<HTMLButtonElement>(null);
   const id = useId();
   const pathname = usePathname();
+
+  // Keep <html data-js> once hydrated (see markScriptsReady). RevealOnView
+  // does this too, but not every page has one (a piece, Contact, FAQ); the
+  // header is on every page.
+  useEffect(() => {
+    markScriptsReady();
+  }, []);
 
   // Close on navigation: when the pathname changes, reset during render
   // (React's pattern for adjusting state to a prop) rather than in an

@@ -7,6 +7,7 @@ import {
   useEffect,
   useRef,
 } from "react";
+import { markScriptsReady } from "@/lib/scripts-ready";
 
 type RevealOnViewProps<T extends ElementType> = {
   /** The element to render (default div); it keeps its own layout role. */
@@ -44,7 +45,12 @@ export function RevealOnView<T extends ElementType = "div">({
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    (window as { __revealReady?: boolean }).__revealReady = true;
+    // A slow first load already showed everything (the layout's fallback
+    // took the hidden state off): leave it shown rather than hide it to play.
+    if (markScriptsReady()) {
+      element.dataset.reveal = "shown";
+      return;
+    }
 
     const play = (delay: number) => {
       element.style.setProperty("--reveal-base", `${delay}ms`);
