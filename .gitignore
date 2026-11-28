@@ -54,3 +54,5 @@ next-env.d.ts
 .serena/
 .tsp
 .impeccable
+# Playwright MCP browser logs (local tool output)
+.playwright-mcp/

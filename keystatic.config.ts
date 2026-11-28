@@ -500,8 +500,76 @@ export default config({
       ),
     }),
     pagePortfolio: pageSingleton("Portfolio", "portfolio"),
-    pageAftercare: pageSingleton("Aftercare", "aftercare"),
-    pageFaq: pageSingleton("FAQ", "faq"),
+    pageAftercare: pageSingleton("Aftercare", "aftercare", {
+      steps: fields.array(
+        fields.object({
+          title: fields.text({ label: "Step" }),
+          text: fields.text({
+            label: "Detail",
+            multiline: true,
+            description: "A blank line starts a new paragraph.",
+          }),
+        }),
+        {
+          label: "Care steps",
+          description: "Numbered in this order, under the hero.",
+          itemLabel: (props) => props.fields.title.value || "Step",
+        },
+      ),
+      warning: fields.object(
+        {
+          heading: fields.text({
+            label: "Heading",
+            description: "Leave empty for “When to get help”.",
+          }),
+          text: fields.text({
+            label: "Text",
+            multiline: true,
+            description: "A blank line starts a new paragraph.",
+          }),
+        },
+        {
+          label: "When to get help",
+          description:
+            "A highlighted note after the steps (signs of infection, who to call). Hidden when the text is empty.",
+        },
+      ),
+    }),
+    pageFaq: pageSingleton("FAQ", "faq", {
+      sections: fields.array(
+        fields.object({
+          heading: fields.text({
+            label: "Section",
+            description: "A group of questions, e.g. Booking.",
+          }),
+          questions: fields.array(
+            fields.object({
+              question: fields.text({ label: "Question" }),
+              answer: fields.text({
+                label: "Answer",
+                multiline: true,
+                description: "A blank line starts a new paragraph.",
+              }),
+              anchor: fields.text({
+                label: "Link name (optional)",
+                description:
+                  "Makes the question linkable as /faq#name, e.g. “deposit”. Letters, numbers and dashes only.",
+              }),
+            }),
+            {
+              label: "Questions",
+              itemLabel: (props) => props.fields.question.value || "Question",
+            },
+          ),
+        }),
+        {
+          label: "Sections",
+          description:
+            "Grouped questions under the hero. The deposit policy lives here; keep its amount in line with Shop → Hours & booking.",
+          itemLabel: (props) => props.fields.heading.value || "Section",
+        },
+      ),
+    }),
     pageContact: pageSingleton("Contact", "contact"),
   },
 });

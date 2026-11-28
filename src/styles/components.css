@@ -1480,6 +1480,56 @@
     @apply max-w-[24ch];
   }
 
+  /* FAQ (FaqSections): each group's heading beside its questions from lg
+     (sticky while they scroll past), above them on smaller screens.
+     Questions are split by hairlines; each is linkable by its id, landing
+     clear of the pinned header. */
+  .faq {
+    @apply grid gap-fluid-xl;
+  }
+
+  .faq-section {
+    @apply grid gap-fluid-md border-t border-line pt-fluid-md lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)];
+  }
+
+  .faq-section__heading {
+    @apply lg:sticky lg:top-32 lg:self-start;
+  }
+
+  .faq-section__questions {
+    @apply grid;
+  }
+
+  .faq-question {
+    @apply grid scroll-mt-8 gap-fluid-2xs border-b border-line py-fluid-sm first:pt-0 last:border-b-0;
+  }
+
+  /* Aftercare (AftercareSteps): numbered steps, the number in gold beside
+     each, then the "When to get help" note in the warning role. */
+  .aftercare-steps {
+    @apply grid list-none gap-fluid-md md:grid-cols-2;
+  }
+
+  .aftercare-step {
+    @apply grid grid-cols-[auto_minmax(0,1fr)] items-start gap-fluid-sm border-t border-line pt-fluid-sm;
+  }
+
+  .aftercare-step__number {
+    @apply text-lg text-accent-text tabular-nums;
+  }
+
+  .aftercare-step__body {
+    @apply grid gap-fluid-2xs;
+  }
+
+  .aftercare-help {
+    @apply grid gap-fluid-2xs rounded-panel border-l-2 border-warning bg-warning-soft p-fluid-md;
+  }
+
+  .aftercare-help__heading {
+    @apply text-warning-text;
+  }
+
   .artists-teaser {
     @apply grid items-center gap-fluid-lg py-fluid-xl md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)] lg:gap-fluid-xl lg:py-fluid-3xl;
   }
@@ -1696,7 +1746,10 @@
     & .artists-teaser__content > :not(h2),
     & .artist-card > :not(.artist-card__media),
     & .what-to-expect__step > *,
-    &.closing-panels > * {
+    &.closing-panels > *,
+    &.faq-section > h2,
+    & .faq-question,
+    &.aftercare-steps > * {
       @apply opacity-0;
     }
 
@@ -1773,6 +1826,21 @@
   .reveal-on-view[data-reveal="play"] .what-to-expect__step > * {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)
       calc(var(--reveal-base, 0ms) + 300ms + var(--i, 0) * 120ms) backwards;
+  }
+
+  /* FAQ groups and aftercare steps: the group heading, then each question
+     (or each step) fades up a beat apart. */
+  .reveal-on-view[data-reveal="play"].faq-section > h2,
+  .reveal-on-view[data-reveal="play"] .faq-question,
+  .reveal-on-view[data-reveal="play"].aftercare-steps > * {
+    animation: enter-fade-up var(--duration-entrance) var(--ease-out)
+      calc(var(--reveal-base, 0ms) + min(var(--i, 0), 5) * 100ms) backwards;
+  }
+
+  .reveal-on-view[data-reveal="play"] .faq-question {
+    animation-delay: calc(
+      var(--reveal-base, 0ms) + 150ms + min(var(--i, 0), 5) * 100ms
+    );
   }
 
   /* Artists page panels: each rises in, the guest panel a beat after the

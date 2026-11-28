@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { AftercareSteps } from "@/components/aftercare-steps";
 import { Hero } from "@/components/hero";
-import { getHero } from "@/lib/content";
+import { getAftercare, getHero } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { siteName } from "@/lib/site";
 
@@ -10,8 +11,16 @@ export const metadata: Metadata = pageMetadata({
   path: "/aftercare",
 });
 
-/** The page is its hero, edited under Pages → Aftercare in Keystatic. */
+/** Hero, care steps and when to get help, edited under Pages → Aftercare. */
 export default async function AftercarePage() {
-  const hero = await getHero("aftercare");
-  return <Hero hero={hero} fallbackHeading="Aftercare" />;
+  const [hero, content] = await Promise.all([
+    getHero("aftercare"),
+    getAftercare(),
+  ]);
+  return (
+    <div className="stack stack--xl">
+      <Hero hero={hero} fallbackHeading="Aftercare" />
+      <AftercareSteps content={content} />
+    </div>
+  );
 }

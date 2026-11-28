@@ -353,6 +353,39 @@ test.describe("FAQ page", () => {
     );
   });
 
+  test("the FAQ groups its questions, links the deposit policy and describes them for search", async ({
+    page,
+  }) => {
+    await open(page, "/faq");
+    const main = page.locator("main");
+    await expect(
+      main.getByRole("heading", { level: 2, name: "Pricing and deposits" }),
+    ).toBeVisible();
+    await expect(main.locator("#deposit")).toContainText("deposit");
+    // hasText skips <script> contents, so read the JSON-LD blocks directly.
+    const questions = await page.evaluate(() => {
+      for (const s of document.querySelectorAll(
+        'script[type="application/ld+json"]',
+      )) {
+        const data = JSON.parse(s.textContent ?? "{}");
+        if (data["@type"] === "FAQPage") return data.mainEntity.length;
+      }
+      return 0;
+    });
+    expect(questions).toBeGreaterThan(5);
+  });
+
+  test("Aftercare lists numbered steps and when to get help", async ({
+    page,
+  }) => {
+    await open(page, "/aftercare");
+    const main = page.locator("main");
+    await expect(main.locator("ol.aftercare-steps > li")).not.toHaveCount(0);
+    await expect(
+      main.getByRole("heading", { level: 2, name: "When to get help" }),
+    ).toBeVisible();
+  });
+
   test("Home, the FAQ and Aftercare are in the footer, not the desktop header", async ({
     page,
   }) => {

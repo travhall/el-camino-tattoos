@@ -4,6 +4,8 @@ import { FeaturedWork } from "@/components/featured-work";
 import { Filmstrip } from "@/components/filmstrip";
 import { NauticalStar } from "@/components/nautical-star";
 import { WhatToExpect } from "@/components/what-to-expect";
+import { AftercareSteps } from "@/components/aftercare-steps";
+import { FaqSections } from "@/components/faq-sections";
 import { Hero } from "@/components/hero";
 import {
   getArtists,
@@ -179,6 +181,8 @@ const sectionNav = [
   { id: "artist-profile", title: "Artist profile" },
   { id: "panels", title: "Closing panels" },
   { id: "steps", title: "Steps" },
+  { id: "faq", title: "FAQ" },
+  { id: "aftercare", title: "Aftercare" },
   { id: "filmstrip", title: "Filmstrip" },
   { id: "navigation", title: "Navigation" },
   { id: "hero", title: "Hero" },
@@ -194,7 +198,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section aria-labelledby={`${id}-heading`} className="sg-section">
+    <section id={id} aria-labelledby={`${id}-heading`} className="sg-section">
       <h2 id={`${id}-heading`}>{title}</h2>
       {children}
     </section>
@@ -816,6 +820,66 @@ export default async function StyleGuidePage() {
               { title: "Get tattooed.", text: "Settle in." },
               { title: "Heal it right.", text: "We check in." },
             ],
+          }}
+        />
+      </Section>
+
+      <Section id="faq" title="FAQ">
+        <Label>
+          FaqSections (Pages → FAQ): each group&rsquo;s heading beside its
+          questions from lg (sticky), above them on smaller screens. Every
+          question has an id for linking (/faq#deposit). Sample copy.
+        </Label>
+        <FaqSections
+          loadDelay={0}
+          sections={[
+            {
+              heading: "Pricing and deposits",
+              questions: [
+                {
+                  question: "Do you take a deposit?",
+                  answer: [
+                    "Yes. A deposit holds your appointment and goes toward the final price.",
+                  ],
+                  anchor: "sg-deposit",
+                },
+                {
+                  question: "What if I need to reschedule?",
+                  answer: [
+                    "Give us notice and your deposit moves to the new date.",
+                    "A second paragraph follows a blank line in Keystatic.",
+                  ],
+                  anchor: "sg-reschedule",
+                },
+              ],
+            },
+          ]}
+        />
+      </Section>
+
+      <Section id="aftercare" title="Aftercare">
+        <Label>
+          AftercareSteps (Pages → Aftercare): numbered steps, two columns from
+          md, then the &ldquo;When to get help&rdquo; note in the warning role.
+          Sample copy.
+        </Label>
+        <AftercareSteps
+          loadDelay={0}
+          content={{
+            steps: [
+              {
+                title: "Wash it gently",
+                text: ["Lukewarm water, fragrance-free soap, pat dry."],
+              },
+              {
+                title: "Moisturize lightly",
+                text: ["A thin layer, two or three times a day."],
+              },
+            ],
+            warning: {
+              heading: "",
+              text: ["Spreading redness, heat or a fever: see a doctor."],
+            },
           }}
         />
       </Section>

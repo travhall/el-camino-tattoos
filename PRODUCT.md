@@ -30,7 +30,7 @@ An approachable, unpretentious, working-class American traditional shop downtown
 - **Request flow.** The visitor sends an idea through the form (optionally with reference images, placement, size and budget). An artist replies. A deposit (usually $100) holds the appointment. Then the session.
 - **Pricing.** Never publish tattoo prices. Artists usually charge hourly but may quote a flat rate per piece. The $100 deposit is a booking fee, not tattoo pricing, and may be mentioned in passing. Full policy text lives in the FAQ.
 - **People.** The roster is resident artists, one apprentice (Taylor, likely through spring or summer 2027), and occasional guest or traveling artists. No new residents or apprentices will be taken on.
-- **Content editing.** Shop details, each page (its hero, plus the home page's promises and artists section), artists and pieces are edited in Keystatic (`/keystatic`) by non-developers. FAQ and Aftercare are just a hero for now.
+- **Content editing.** Shop details, each page (its hero, plus the home page's promises and artists section), artists and pieces are edited in Keystatic (`/keystatic`) by non-developers. FAQ holds grouped questions (including the deposit policy) and Aftercare its care steps; both are drafts awaiting Tyler.
 
 ## Capabilities and Constraints
 

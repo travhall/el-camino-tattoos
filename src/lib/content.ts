@@ -239,6 +239,71 @@ export const getHome = cache(async (): Promise<HomeContent> => {
   };
 });
 
+/** Splits a multiline Keystatic text field into paragraphs at blank lines. */
+function paragraphs(text: string | undefined): string[] {
+  return (text ?? "")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+export type FaqQuestion = {
+  question: string;
+  answer: string[];
+  /** The id for /faq#anchor; generated from the question when not set. */
+  anchor: string;
+};
+
+export type FaqSection = { heading: string; questions: FaqQuestion[] };
+
+function slugify(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+}
+
+/** The FAQ page's grouped questions (Pages → FAQ in Keystatic). */
+export const getFaq = cache(async (): Promise<FaqSection[]> => {
+  const entry = await reader.singletons.pageFaq.read();
+  return (entry?.sections ?? [])
+    .map((section) => ({
+      heading: section.heading.trim(),
+      questions: section.questions
+        .map((q) => ({
+          question: q.question.trim(),
+          answer: paragraphs(q.answer),
+          anchor: slugify(q.anchor.trim() || q.question),
+        }))
+        .filter((q) => q.question && q.answer.length > 0),
+    }))
+    .filter((section) => section.questions.length > 0);
+});
+
+export type AftercareContent = {
+  steps: { title: string; text: string[] }[];
+  /** Hidden when it has no text. */
+  warning: { heading: string; text: string[] };
+};
+
+/** The Aftercare page's steps and warning (Pages → Aftercare in Keystatic). */
+export const getAftercare = cache(async (): Promise<AftercareContent> => {
+  const entry = await reader.singletons.pageAftercare.read();
+  return {
+    steps: (entry?.steps ?? [])
+      .map((step) => ({
+        title: step.title.trim(),
+        text: paragraphs(step.text),
+      }))
+      .filter((step) => step.title),
+    warning: {
+      heading: entry?.warning.heading.trim() ?? "",
+      text: paragraphs(entry?.warning.text),
+    },
+  };
+});
+
 export type ClosingPanel = {
   heading: string;
   intro: string;

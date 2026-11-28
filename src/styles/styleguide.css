@@ -14,8 +14,12 @@
     @apply inline-flex min-h-11 items-center text-muted hover:text-foreground;
   }
 
+  /* The jump nav's targets. The page's scroll-padding already clears the
+     pinned header row; this margin adds the sticky jump nav (which wraps to
+     more rows on narrower screens), so a section's top rule lands just below
+     it. */
   .sg-section {
-    @apply grid gap-6 border-t border-line pt-8;
+    @apply grid scroll-mt-44 gap-6 border-t border-line pt-8 md:scroll-mt-22 lg:scroll-mt-10;
   }
 
   /* Force a family for side-by-side comparison. */

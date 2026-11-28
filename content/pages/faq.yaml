@@ -1,5 +1,81 @@
 hero:
   heading: FAQ
+  intro: >-
+    Booking, deposits and getting ready for your appointment. Don't see your
+    question? Ask us anytime.
   primary: {}
   secondary: {}
   imagePosition: right
+sections:
+  - heading: Booking
+    questions:
+      - question: How do I book a tattoo?
+        answer: |-
+          Send us a request through the booking form. Tell us your idea, where it's going and roughly how big, and pick an artist if you have one in mind. We'll get back to you to set up a free consult or a date.
+
+          Each artist keeps their own book. If you don't have a preference, we'll match you with the artist whose style and schedule fit best.
+        anchor: book
+      - question: Do you take walk-ins?
+        answer: |-
+          Yes, whenever a chair is free. Walk-ins are a good fit for flash and smaller pieces. Give us a call before you head over and we'll tell you how the day looks.
+
+          [Tyler to confirm: any set walk-in days or hours.]
+        anchor: walk-ins
+      - question: Are consultations free?
+        answer: |-
+          Always. A consult is a chance to talk through your idea, placement and budget with your artist before anything is booked. No deposit needed.
+        anchor: consult
+      - question: How soon will I hear back?
+        answer: |-
+          Usually within [Tyler to confirm: two business days]. If it's been longer than that, give us a call. Messages sometimes get buried during a busy week.
+        anchor: reply
+      - question: How old do I have to be?
+        answer: |-
+          You need to be 18 or older and bring a valid photo ID to your appointment. No exceptions, even with a parent present.
+        anchor: age
+  - heading: Pricing and deposits
+    questions:
+      - question: How much will my tattoo cost?
+        answer: |-
+          It depends on the size, detail and placement, and on the artist. Most work by the hour; some price a piece as a flat rate. We don't publish a price list because no two tattoos are the same.
+
+          Tell us your budget when you reach out. We'll be straight with you about what's realistic and work with you to get something you love.
+        anchor: cost
+      - question: Do you take a deposit?
+        answer: |-
+          Yes. A $100 deposit holds your appointment and goes toward the final price of your tattoo. It also covers the time your artist spends drawing your design before the session.
+
+          [Tyler to confirm: applied to the total, and how it can be paid.]
+        anchor: deposit
+      - question: What if I need to reschedule or cancel?
+        answer: |-
+          Life happens. Give us at least [Tyler to confirm: 48 hours'] notice and your deposit moves to the new date. You can reschedule [Tyler to confirm: once] this way.
+
+          With less notice than that, or if you don't show up, the deposit is kept. If we ever need to move your appointment, your deposit moves with it, or we'll refund it.
+        anchor: cancel
+      - question: What if I'm running late?
+        answer: |-
+          Let us know as soon as you can. We'll hold your spot for [Tyler to confirm: 15 minutes]; after that we may need to reschedule, which counts as a late cancellation.
+        anchor: late
+      - question: How can I pay?
+        answer: |-
+          [Tyler to confirm: cash, card, and any payment apps you take.] Tips are appreciated but never expected.
+        anchor: payment
+  - heading: Your appointment
+    questions:
+      - question: How should I prepare?
+        answer: |-
+          Get a good night's sleep, eat a real meal beforehand and drink plenty of water. Skip alcohol for 24 hours before. Wear something comfortable that gives easy access to the spot you're getting tattooed.
+        anchor: prepare
+      - question: Can I bring my own design?
+        answer: |-
+          Please do. Bring references, photos, sketches, anything that shows what you're after. Your artist will draw an original piece from them. We won't copy another artist's tattoo line for line.
+        anchor: design
+      - question: Can I bring a friend?
+        answer: |-
+          One guest is fine. [Tyler to confirm.] Please leave kids at home; the studio isn't set up for them.
+        anchor: guests
+      - question: How do I look after it?
+        answer: |-
+          Your artist will walk you through it before you leave, and everything is written up on our Aftercare page, including when to get help.
+        anchor: aftercare

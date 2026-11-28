@@ -114,7 +114,7 @@
   --warning: var(--gold-300);
   --warning-text: var(--gold-200);
   --warning-soft: #3b2a12;
-  --focus: var(--navy-400);
+  --focus: var(--navy-500);
 
   /* UI tokens */
   /* Bone: the foreground as a fill, so it never collides with a status color. */
