@@ -37,7 +37,12 @@ export async function SiteFooter() {
           </p>
           <nav aria-label="Footer" className="site-footer__nav">
             {navLinks.map(({ href, label }) => (
-              <NavLink key={href} href={href} className="site-footer__link">
+              <NavLink
+                key={href}
+                href={href}
+                className="site-footer__link"
+                roll
+              >
                 {label}
               </NavLink>
             ))}

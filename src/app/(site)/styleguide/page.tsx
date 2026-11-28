@@ -180,6 +180,7 @@ const sectionNav = [
   { id: "panels", title: "Closing panels" },
   { id: "steps", title: "Steps" },
   { id: "filmstrip", title: "Filmstrip" },
+  { id: "navigation", title: "Navigation" },
   { id: "hero", title: "Hero" },
 ] as const;
 
@@ -197,6 +198,30 @@ function Section({
       <h2 id={`${id}-heading`}>{title}</h2>
       {children}
     </section>
+  );
+}
+
+/** The desktop header's nav row with Portfolio current, using the real
+ * roll-over label (.nav-roll), for hovering on this page. */
+function NavSample() {
+  return (
+    <nav aria-label="Navigation sample" className="sg-nav">
+      {["Artists", "Portfolio", "Contact"].map((name) => (
+        <a
+          key={name}
+          href="#navigation"
+          className="sg-nav__link"
+          aria-current={name === "Portfolio" ? "page" : undefined}
+        >
+          <span className="nav-roll">
+            <span className="nav-roll__label">{name}</span>
+            <span className="nav-roll__copy" aria-hidden="true">
+              {name}
+            </span>
+          </span>
+        </a>
+      ))}
+    </nav>
   );
 }
 
@@ -802,6 +827,17 @@ export default async function StyleGuidePage() {
           focused frame widens.
         </p>
         <Filmstrip pieces={filmstrip} artists={artists} />
+      </Section>
+
+      <Section id="navigation" title="Navigation">
+        <Label>
+          Roll-over (NavLink roll): on hover or focus the label rolls up and a
+          gold Being caps copy rolls in from below; the current page stays
+          rolled, its change of typeface the cue. Desktop header and footer; the
+          phone Menu keeps its big caps with an underline. Portfolio is current
+          here.
+        </Label>
+        <NavSample />
       </Section>
 
       <Section id="hero" title="Hero">

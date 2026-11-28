@@ -294,3 +294,174 @@ Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ 
 [33052923ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
 [33052929ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
 [33530146ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35248629ms] [LOG] [Fast Refresh] done in 496ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35248693ms] [LOG] [Fast Refresh] done in 496ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35267452ms] [LOG] [Fast Refresh] done in 19312ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35267506ms] [LOG] [Fast Refresh] done in 19312ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35267986ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35268027ms] [LOG] [Fast Refresh] done in 16ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35268893ms] [LOG] [Fast Refresh] done in 830ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35277522ms] [LOG] [Fast Refresh] done in 830ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35277995ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35278011ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35300015ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35300052ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35300346ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35300384ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35317515ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35321487ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35321924ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35329806ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35804033ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35804075ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35804734ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35986787ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[35987254ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36077443ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36077460ms] ReferenceError: roll is not defined
+    at NavLink (http://localhost:3000/_next/static/chunks/_0sqv4zj._.js?id=%255Bproject%255D/src/components/nav-link.tsx+%255Bapp-client%255D+(ecmascript):32:9)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:14894:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:4425:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:5892:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:6518:24)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:761:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:9385:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:9279:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:9263:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:8928:47)
+    at performSyncWorkOnRoot (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:10093:9)
+    at flushSyncWorkAcrossRoots_impl (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:10009:316)
+    at flushSyncWork$1 (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:9060:86)
+    at Object.scheduleRefresh (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:82:13)
+    at http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_1noz0_1._.js:589:33
+    at Set.forEach (<anonymous>)
+    at Object.performReactRefresh (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_1noz0_1._.js:582:38)
+    at applyUpdate (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_1noz0_1._.js:137:31)
+    at http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_1noz0_1._.js:145:13
+[36077549ms] [LOG] [Fast Refresh] done in 27ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36077644ms] [LOG] [Fast Refresh] done in 27ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36077715ms] [LOG] [Fast Refresh] done in 27ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36077839ms] [LOG] [Fast Refresh] done in 27ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36078207ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/styleguide#navigation:1
+[36079459ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36079509ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36079519ms] [ERROR] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). @ :8
+[36079617ms] ReferenceError: roll is not defined
+    at NavLink (http://localhost:3000/_next/static/chunks/_0sqv4zj._.js:2014:9)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:14894:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:4425:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:5892:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:6493:540)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:761:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:9385:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:9279:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:9263:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:8928:47)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:10085:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_1noz0_1._.js:2647:64)
+[36079733ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36079733ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36079789ms] [LOG] [Fast Refresh] done in 61ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36079906ms] [LOG] [Fast Refresh] done in 61ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36080053ms] [LOG] [Fast Refresh] done in 61ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36080475ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/styleguide#navigation:1
+[36081135ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36081143ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36081152ms] [ERROR] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). @ :8
+[36081174ms] ReferenceError: roll is not defined
+    at NavLink (http://localhost:3000/_next/static/chunks/_0sqv4zj._.js:2014:9)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:14894:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:4425:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:5892:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:6493:540)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:761:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:9385:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:9279:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:9263:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:8928:47)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_react-dom_0ilx82t._.js:10085:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/0rku_next_dist_compiled_1noz0_1._.js:2647:64)
+[36093844ms] [LOG] [Fast Refresh] done in 12582ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36093904ms] [LOG] [Fast Refresh] done in 12582ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36094253ms] [LOG] [Fast Refresh] done in 22ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36095568ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36095578ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36113239ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36113247ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36116560ms] [WARNING] Image with src "/images/pieces/sun/image.avif" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36116690ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36116697ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36134442ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36134478ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36134651ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36134749ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36134756ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36166185ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36166219ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36166697ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36179146ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36183097ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36183591ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36191763ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36198553ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36395073ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36404616ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36428324ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36435130ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36442791ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36445008ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36767701ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36773048ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36928652ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36961471ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36961588ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36961811ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[36962165ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37003550ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37003587ms] [LOG] [Fast Refresh] done in 8ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37006256ms] [LOG] [Fast Refresh] done in 8ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37006402ms] [LOG] [Fast Refresh] done in 8ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37007344ms] [LOG] [Fast Refresh] done in 8ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37007450ms] [LOG] [Fast Refresh] done in 8ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37146628ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37146664ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37146967ms] [LOG] [Fast Refresh] done in 301ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37146999ms] [LOG] [Fast Refresh] done in 301ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37147109ms] [LOG] [Fast Refresh] done in 301ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37147462ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37147541ms] [LOG] [Fast Refresh] done in 144ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37147580ms] [LOG] [Fast Refresh] done in 144ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37147828ms] [LOG] [Fast Refresh] done in 144ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37147895ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37147945ms] [LOG] [Fast Refresh] done in 6ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37158929ms] [LOG] [Fast Refresh] done in 6ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37159028ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37159043ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37160443ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37160449ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37738471ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37781810ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37781861ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37784562ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37784805ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37786086ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37787639ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37801109ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37801148ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37804632ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37806673ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37807856ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37808925ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37812355ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37826347ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37854690ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37858419ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37864426ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37870961ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37875286ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[37882981ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38474910ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38482979ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38503669ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[38505588ms] [LOG] [Fast Refresh] done in 2ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777

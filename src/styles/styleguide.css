@@ -119,4 +119,18 @@
   .sg-narrow {
     @apply max-w-2xl;
   }
+
+  /* Navigation sample: the desktop header row (sans text-sm, 44px targets,
+     the header's gap) around the real roll-over label (.nav-roll). */
+  .sg-nav {
+    @apply flex flex-wrap items-center gap-x-fluid-lg;
+  }
+
+  .sg-nav__link {
+    @apply inline-flex min-h-11 items-center text-sm text-foreground;
+  }
+
+  .sg-nav .nav-roll__copy {
+    @apply text-lg;
+  }
 }

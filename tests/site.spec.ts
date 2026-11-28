@@ -353,7 +353,7 @@ test.describe("FAQ page", () => {
     );
   });
 
-  test("the FAQ and Aftercare are in the footer, not the desktop header", async ({
+  test("Home, the FAQ and Aftercare are in the footer, not the desktop header", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -368,7 +368,8 @@ test.describe("FAQ page", () => {
     ).toHaveAttribute("href", "/aftercare");
     const header = page.getByRole("navigation", { name: "Primary" });
     await expect(header.getByRole("link", { name: "FAQ" })).toBeHidden();
-    await expect(header.getByRole("link", { name: "Home" })).toHaveAttribute(
+    await expect(header.getByRole("link", { name: "Home" })).toBeHidden();
+    await expect(footer.getByRole("link", { name: "Home" })).toHaveAttribute(
       "aria-current",
       "page",
     );

@@ -11,10 +11,11 @@ import { phoneHref } from "@/lib/site";
 /**
  * Site navigation, shared by the header and the footer, in the design's
  * order. `phoneOnly` links are in the phone Menu panel and the footer but
- * not the desktop header row, which keeps to the four main pages.
+ * not the desktop header row, which keeps to the three main pages (the
+ * wordmark is the way home there).
  */
 export const navLinks = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Home", phoneOnly: true },
   { href: "/artists", label: "Artists" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/contact", label: "Contact" },
@@ -65,10 +66,13 @@ export async function SiteHeader() {
         </div>
       )}
       <div className="site-header__inner">
-        <Link href="/" className="site-header__brand">
+        {/* The way home on desktop (Home isn't in that row). On the
+            homepage it is the current page: aria-current, and "El Camino"
+            takes the nav's gold. */}
+        <NavLink href="/" className="site-header__brand">
           <span className="site-header__wordmark">El Camino</span>
           <span className="site-header__tagline">Tattoo</span>
-        </Link>
+        </NavLink>
         <HeaderMenu>
           <nav aria-label="Primary" className="site-nav">
             {navLinks.map((link) => (
@@ -80,6 +84,7 @@ export async function SiteHeader() {
                     ? "site-nav__link site-nav__link--phone"
                     : "site-nav__link"
                 }
+                roll
               >
                 {link.label}
               </NavLink>

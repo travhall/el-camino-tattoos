@@ -35,6 +35,13 @@
 
   .site-header__wordmark {
     @apply -mb-1 font-display text-3xl leading-none font-normal lg:text-2xl lg:leading-(--text-xl--line-height);
+    transition: color var(--duration-base) var(--ease-out);
+  }
+
+  /* On the homepage the wordmark is the current page (Home isn't in the
+     desktop row), so "El Camino" takes the nav's rolled gold. */
+  .site-header__brand[aria-current] .site-header__wordmark {
+    @apply text-accent-text;
   }
 
   .site-header__tagline {
@@ -136,8 +143,11 @@
   /* 44px hit area; the current page or section is underlined as well as
      marked with aria-current, so it isn't conveyed by color alone. In the
      phone panel the links are set large in the display face. */
+  /* Phone Menu panel: big Being caps, underlined on hover and for the
+     current page. Desktop row (lg): sans text-sm with the roll-over label
+     (.nav-roll) instead. */
   .site-nav__link {
-    @apply inline-flex min-h-12 shrink-0 items-center font-display text-3xl whitespace-nowrap text-foreground uppercase underline-offset-8 hover:underline lg:min-h-11 lg:font-sans lg:text-sm lg:normal-case;
+    @apply inline-flex min-h-12 shrink-0 items-center font-display text-3xl whitespace-nowrap text-foreground uppercase underline-offset-8 max-lg:hover:underline lg:min-h-11 lg:font-sans lg:text-sm lg:normal-case;
   }
 
   /* Aftercare and FAQ: in the phone panel, but not the desktop row (the
@@ -147,7 +157,55 @@
   }
 
   .site-nav__link[aria-current] {
-    @apply underline decoration-nav-current decoration-2;
+    @apply max-lg:underline max-lg:decoration-nav-current max-lg:decoration-2;
+  }
+
+  /* Roll-over label (NavLink roll): the label and a gold Being caps copy
+     share one clipped cell. Hover or focus slides the label up and out as
+     the copy rises from below; the current page stays rolled, its change of
+     typeface the non-colour cue. Below lg the header's links are already
+     Being caps in the Menu panel, so there the copy is dropped and the label
+     shows as is. */
+  .nav-roll {
+    @apply inline-grid justify-items-center overflow-hidden py-0.5;
+  }
+
+  .nav-roll > * {
+    @apply col-start-1 row-start-1 leading-6;
+    transition: translate var(--duration-slow) var(--ease-out);
+  }
+
+  .nav-roll__copy {
+    @apply font-display tracking-wide text-accent-text uppercase;
+    translate: 0 110%;
+  }
+
+  a:is(:hover, :focus-visible, [aria-current]) > .nav-roll > .nav-roll__label {
+    translate: 0 -110%;
+  }
+
+  a:is(:hover, :focus-visible, [aria-current]) > .nav-roll > .nav-roll__copy {
+    translate: 0 0;
+  }
+
+  /* Being is condensed: caps a few steps up sit near the label's width. */
+  .site-nav .nav-roll__copy {
+    @apply text-lg tracking-wider;
+  }
+
+  @media (width < 64rem) {
+    .site-nav .nav-roll {
+      @apply overflow-visible py-0;
+    }
+
+    .site-nav .nav-roll__copy {
+      @apply hidden;
+    }
+
+    /* As specific as the rolled rule above, so it wins below lg. */
+    .site-nav .site-nav__link > .nav-roll > .nav-roll__label {
+      translate: none;
+    }
   }
 
   .site-header__actions {
@@ -273,16 +331,18 @@
   }
 
   /* Footer links are standalone targets: 44px tall. */
+  /* The phone number underlines on hover; the nav's links roll over
+     (.nav-roll) like the header's. */
   .site-footer__link {
-    @apply inline-flex min-h-11 items-center text-xs text-foreground underline-offset-4 hover:underline;
+    @apply inline-flex min-h-11 items-center text-xs text-foreground underline-offset-4;
   }
 
   .site-footer__contact .site-footer__link {
-    @apply text-muted;
+    @apply text-muted hover:underline;
   }
 
-  .site-footer__link[aria-current] {
-    @apply underline decoration-nav-current decoration-2;
+  .site-footer__nav .nav-roll__copy {
+    @apply text-base;
   }
 
   /* Oversized wordmark filling the band's width (280px in a 1440px band in
