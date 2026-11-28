@@ -123,7 +123,7 @@
   }
 
   .site-header__contact .link {
-    @apply inline-flex min-h-11 items-center;
+    @apply inline-flex items-center;
   }
 
   /* In the phone panel the links are big and stacked, so they get room

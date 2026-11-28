@@ -114,22 +114,30 @@ export async function SiteHeader() {
           {(site.street || site.phone) && (
             <address className="site-header__contact">
               {site.street && (
-                <div>
-                  <p className="site-header__contact-label">Find us</p>
-                  <p>{site.street}</p>
-                  {(cityLine || site.postalCode) && (
-                    <p>
-                      {[cityLine, site.postalCode].filter(Boolean).join(" ")}
-                    </p>
-                  )}
+                <div className="mb-2 flex flex-row gap-2">
+                  <div className="basis-1/2">
+                    <p className="site-header__contact-label">Find us</p>
+                  </div>
+                  <div className="basis-1/2">
+                    <p>{site.street}</p>
+                    {(cityLine || site.postalCode) && (
+                      <p>
+                        {[cityLine, site.postalCode].filter(Boolean).join(" ")}
+                      </p>
+                    )}
+                  </div>
                 </div>
               )}
               {site.phone && (
-                <div>
-                  <p className="site-header__contact-label">Call or text</p>
-                  <a href={phoneHref(site.phone)} className="link">
-                    {site.phone}
-                  </a>
+                <div className="flex flex-row gap-2">
+                  <div className="basis-1/2">
+                    <p className="site-header__contact-label">Call or text</p>
+                  </div>
+                  <div className="basis-1/2">
+                    <a href={phoneHref(site.phone)} className="link">
+                      {site.phone}
+                    </a>
+                  </div>
                 </div>
               )}
             </address>

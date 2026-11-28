@@ -101,3 +101,12 @@ Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ 
 Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
 [28037953ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
 [28165328ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[29445053ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[29445141ms] [LOG] [Fast Refresh] done in 5ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[29445294ms] [LOG] [Fast Refresh] done in 5ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[29513315ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[29513355ms] [LOG] [Fast Refresh] done in 3ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[29606322ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[29606380ms] [LOG] [Fast Refresh] done in 8ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[29606453ms] [LOG] [Fast Refresh] done in 8ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
+[29606557ms] [LOG] [Fast Refresh] done in 8ms @ http://localhost:3000/_next/static/chunks/0rku_next_dist_0uuidbh._.js:777
