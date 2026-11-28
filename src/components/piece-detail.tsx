@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Photo } from "@/components/photo";
 import type { Artist, Piece } from "@/lib/content";
+import type { Dimensions } from "@/lib/image-dimensions";
 
 // Keystatic dates are calendar dates ("2026-08-01"), so format them in UTC to
 // keep the day from shifting with the visitor's time zone.
@@ -18,9 +19,12 @@ export function formatPieceDate(date: string) {
 export function PieceDetail({
   piece,
   artist,
+  dimensions,
 }: {
   piece: Piece;
   artist: Artist | null;
+  /** The photo's size, so its box takes the photo's shape (else 4:5). */
+  dimensions?: Dimensions | null;
 }) {
   const details = [
     piece.style && ["Style", piece.style],
@@ -30,7 +34,16 @@ export function PieceDetail({
 
   return (
     <div className="piece-detail">
-      <div className="piece-detail__media">
+      <div
+        className="piece-detail__media"
+        style={
+          dimensions
+            ? ({
+                "--ratio": dimensions.width / dimensions.height,
+              } as React.CSSProperties)
+            : undefined
+        }
+      >
         <Photo
           src={piece.image}
           alt={artist ? `${piece.title} by ${artist.name}` : piece.title}

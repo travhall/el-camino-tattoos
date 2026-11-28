@@ -192,9 +192,9 @@
     @apply hidden min-h-11 items-center hover:underline sm:inline-flex;
   }
 
-  /* Open/closed line (ShopStatus): a label in the text colour and a detail
-     in the state's colour. The dot is decorative; the words carry the state,
-     so it is never colour alone. Truncates rather than wrapping (the topbar
+  /* Open/closed line (ShopStatus): a label in the text color and a detail
+     in the state's color. The dot is decorative; the words carry the state,
+     so it is never color alone. Truncates rather than wrapping (the topbar
      has a fixed height). */
   .shop-status {
     @apply inline-flex min-w-0 items-center gap-fluid-2xs text-foreground;
@@ -741,12 +741,25 @@
   }
 
   /* Single piece as a full page (a direct visit to /portfolio/[piece]) */
+  /* From md the photo column is as wide as the photo (see below), and the
+     details sit beside it. */
   .piece-detail {
-    @apply grid items-start gap-fluid-md md:grid-cols-[2fr_1fr];
+    @apply grid items-start gap-fluid-md md:grid-cols-[auto_minmax(16rem,1fr)];
   }
 
+  /* The photo's own shape (--ratio, width / height, read from the file on
+     the server; 4:5 if it can't be), so the rounded box fits the photo with
+     no letterbox. Capped at 85% of the screen's height: a tall photo gets
+     narrower rather than taller, still in its own shape. From md its width
+     sets the column's, so it takes at most about two thirds of the page. */
   .piece-detail__media {
-    @apply relative aspect-[4/5] overflow-hidden rounded-media bg-surface;
+    @apply relative overflow-hidden rounded-media bg-surface;
+    aspect-ratio: var(--ratio, 4 / 5);
+    width: min(100%, 85svh * var(--ratio, 0.8));
+
+    @media (width >= 48rem) {
+      width: min(60vw, 85svh * var(--ratio, 0.8));
+    }
   }
 
   .piece-detail__meta {
@@ -793,8 +806,20 @@
      which follow the pointer (or the arrow keys), so moving pans. */
   /* touch-none: pinches and swipes on the photo are the viewer's (it zooms
      the photo, not the page). */
+  /* From sm up the photo sits inside the page gutters, so it takes the media
+     radius the tiles use; on phones it runs edge to edge, square. The box
+     rounds the zoomed photo's clip; the frame inside it rounds the photo. */
   .viewer__media {
-    @apply relative row-start-1 min-h-0 cursor-zoom-in touch-none overflow-hidden sm:mx-(--page-gutter) sm:mt-fluid-xs sm:mb-fluid-sm;
+    @apply relative row-start-1 min-h-0 cursor-zoom-in touch-none overflow-hidden sm:mx-(--page-gutter) sm:mt-fluid-xs sm:mb-fluid-sm sm:rounded-media;
+    container-type: size;
+  }
+
+  /* The photo's own shape, as large as fits the box and centred in it
+     (--ratio is width / height, set when the photo loads; 4:5 until then). */
+  .viewer__frame {
+    @apply absolute inset-0 m-auto overflow-hidden sm:rounded-media;
+    width: min(100cqw, 100cqh * var(--ratio, 0.8));
+    height: min(100cqh, 100cqw / var(--ratio, 0.8));
   }
 
   .viewer__zoom-layer {
@@ -944,7 +969,7 @@
   }
 
   /* 36px to look at, 44px to hit: the ::after reaches 4px past each edge (5px from inside the 1px border),
-     and rows wrap 8px apart, so neighbours' hit areas meet without
+     and rows wrap 8px apart, so neighbors' hit areas meet without
      overlapping. */
   .choice-chip {
     @apply relative isolate inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-chip-border py-1 pr-3 pl-2.5 text-xs transition-colors hover:bg-chip-hover motion-reduce:transition-none;

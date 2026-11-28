@@ -113,6 +113,44 @@ html[data-menu-nav]::view-transition-new(.page-swap) {
   animation: none;
 }
 
+/* Leaving the piece viewer by its artist link (transition type
+   "leave-viewer", set on that Link): the viewer is captured as one snapshot
+   (named only for this transition), the artist's page swaps in behind it
+   with no animation of its own, and the viewer closes over it the way Close
+   does, its bottom edge sweeping up. Above the header, which the viewer
+   covers. The type belongs to that one transition, so nothing has to be
+   cleared afterwards. */
+html:active-view-transition-type(leave-viewer) .viewer {
+  view-transition-name: viewer;
+}
+
+html:active-view-transition-type(leave-viewer)::view-transition-old(
+    .page-swap
+  ) {
+  display: none;
+}
+
+html:active-view-transition-type(leave-viewer)::view-transition-new(
+    .page-swap
+  ) {
+  animation: none;
+}
+
+::view-transition-group(viewer) {
+  animation: none;
+  z-index: 200;
+}
+
+::view-transition-old(viewer) {
+  animation: viewer-conceal var(--duration-reveal) var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(viewer) {
+    animation: page-out var(--duration-base) ease-in both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-new(.page-swap) {
     animation-name: page-in-still;

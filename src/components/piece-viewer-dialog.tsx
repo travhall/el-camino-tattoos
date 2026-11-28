@@ -350,15 +350,28 @@ export function PieceViewerDialog({
           }}
         >
           <div key={piece.slug} className="viewer__zoom-layer">
-            <Photo
-              src={piece.image}
-              alt={piece.alt}
-              fill
-              priority
-              sizes="100vw"
-              className="image-contain"
-              onLoad={() => setLoaded(piece.slug)}
-            />
+            {/* Sized to the photo's own shape (--ratio, from the loaded file)
+                so its rounded corners land on the photo, not the letterbox
+                around it. */}
+            <div className="viewer__frame">
+              <Photo
+                src={piece.image}
+                alt={piece.alt}
+                fill
+                priority
+                sizes="100vw"
+                className="image-contain"
+                onLoad={(event) => {
+                  const img = event.currentTarget;
+                  if (img.naturalWidth && img.naturalHeight)
+                    img.parentElement?.style.setProperty(
+                      "--ratio",
+                      String(img.naturalWidth / img.naturalHeight),
+                    );
+                  setLoaded(piece.slug);
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -374,7 +387,14 @@ export function PieceViewerDialog({
               piece.artist && (
                 <span key="artist" className="viewer__detail">
                   by{" "}
-                  <Link href={`/artists/${piece.artist.slug}`} className="link">
+                  <Link
+                    href={`/artists/${piece.artist.slug}`}
+                    className="link"
+                    // The artist's page comes in behind the viewer, which
+                    // then closes over it instead of vanishing on the old
+                    // page (globals.css, "leave-viewer").
+                    transitionTypes={["leave-viewer"]}
+                  >
                     {piece.artist.name}
                   </Link>
                 </span>

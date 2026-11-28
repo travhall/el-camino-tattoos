@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PieceDetail } from "@/components/piece-detail";
 import { getArtist, getPiece, getPieces } from "@/lib/content";
+import { getImageDimensions } from "@/lib/image-dimensions";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -32,7 +33,10 @@ export default async function PiecePage(
   const { piece: slug } = await props.params;
   const piece = await getPiece(slug);
   if (!piece) notFound();
-  const artist = await getArtist(piece.artistSlug);
+  const [artist, dimensions] = await Promise.all([
+    getArtist(piece.artistSlug),
+    getImageDimensions(piece.image),
+  ]);
 
-  return <PieceDetail piece={piece} artist={artist} />;
+  return <PieceDetail piece={piece} artist={artist} dimensions={dimensions} />;
 }
