@@ -112,6 +112,15 @@
       @apply hidden opacity-0;
     }
 
+    /* Scripts are coming (html[data-js], set before first paint) but
+       haven't hydrated yet: start closed, so the header doesn't paint the
+       open no-JS panel and then collapse (a full-page layout shift on slow
+       phones). If scripts fail, the root layout's fallback removes data-js
+       and the links show in the flow again. */
+    html[data-js] .site-header__menu:not([data-collapsible]) {
+      @apply hidden;
+    }
+
     @starting-style {
       .site-header__menu[data-open] {
         @apply opacity-0;
