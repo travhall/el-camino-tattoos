@@ -222,7 +222,7 @@
   /* One row, never wrapping: the topbar has a fixed height (the sticky
      offset above depends on it). On narrow screens the note truncates. */
   .site-topbar {
-    @apply flex flex-nowrap items-center justify-between gap-x-fluid-md border-b border-border bg-surface-sunken px-(--page-gutter) text-xs text-foreground;
+    @apply flex flex-nowrap items-center justify-between gap-x-fluid-md border-b border-border bg-surface px-(--page-gutter) text-xs text-foreground;
     height: var(--topbar-height);
   }
 
