@@ -1,7 +1,9 @@
 hero:
   eyebrow: Get in touch
   heading: Contact
-  intro: Tell us about the tattoo you have in mind and we'll get back to you.
+  intro: >-
+    Tell us about the tattoo you have in mind, or ask a question, and we'll get
+    back to you.
   primary: {}
   secondary: {}
   imagePosition: right

@@ -31,10 +31,9 @@ export default async function Home() {
     <div className="stack stack--xl">
       <Hero hero={hero} fallbackHeading={siteName} size="home" />
       <Filmstrip pieces={filmstrip} artists={artists} />
-      <ShopPromises promises={home.promises} />
-
       <ArtistsTeaser artists={artists} content={home.artists} />
       <WhatToExpect steps={home.steps} />
+      <ShopPromises promises={home.promises} />
     </div>
   );
 }

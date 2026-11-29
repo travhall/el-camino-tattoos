@@ -1242,7 +1242,7 @@
   /* One "Add photos" button and a row of square previews, each with a
      remove button in its corner. */
   .photo-picker {
-    @apply grid justify-items-start gap-fluid-xs;
+    @apply mt-1 grid justify-items-start gap-fluid-xs;
   }
 
   .photo-picker__list {
@@ -1486,7 +1486,7 @@
      cells filled with the page background). One column on phones, two from
      sm (the fifth spans the row), five in a row from lg. */
   .what-to-expect {
-    @apply flex flex-col gap-fluid-md pb-fluid-xl lg:pb-fluid-3xl;
+    @apply flex flex-col gap-fluid-md pb-fluid-xl;
   }
 
   .what-to-expect__list {
