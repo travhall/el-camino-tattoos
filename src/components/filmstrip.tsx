@@ -48,7 +48,7 @@ export function Filmstrip({
                   artistName ? `${piece.title} by ${artistName}` : piece.title
                 }
                 fill
-                sizes="(min-width: 1024px) 30vw, 33vw"
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 33vw, 50vw"
                 className="image-cover"
               />
             </Link>

@@ -10,8 +10,15 @@ import { fontClasses } from "@/lib/fonts";
  * RevealOnView has mounted after 4s (scripts failed), the mark comes off and
  * everything shows. If scripts turn up after that, markScriptsReady
  * (src/lib/scripts-ready.ts) puts the mark back for later navigations.
+ *
+ * It also removes what Netlify injects into <head> on *.netlify.app
+ * production pages: a "This site is hosted on Netlify" comment wrapped in
+ * newlines. React reads the stray whitespace text as a hydration mismatch
+ * (#418) and re-renders the whole page on the client, which wipes data-js and
+ * flashes the held entrances. Netlify has no setting to turn it off. The
+ * comment sits before this script, so it is already parsed when this runs.
  */
-const revealScript = `document.documentElement.dataset.js="";setTimeout(function(){if(!window.__revealReady)delete document.documentElement.dataset.js},4000)`;
+const revealScript = `(function(h){for(var n=h.firstChild;n;){var x=n.nextSibling;if(n.nodeType===8&&/Netlify/.test(n.data)||n.nodeType===3&&!n.data.trim())h.removeChild(n);n=x}})(document.head);document.documentElement.dataset.js="";setTimeout(function(){if(!window.__revealReady)delete document.documentElement.dataset.js},4000)`;
 
 export default function RootLayout({
   children,
