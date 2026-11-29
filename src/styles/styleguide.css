@@ -133,8 +133,4 @@
   .sg-nav__link {
     @apply inline-flex min-h-11 items-center text-sm text-foreground;
   }
-
-  .sg-nav .nav-roll__copy {
-    @apply text-lg;
-  }
 }

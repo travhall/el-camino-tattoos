@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
 import { RequestForm } from "@/components/request-form";
+import { RequestSteps } from "@/components/request-steps";
 import { ShopAddress, ShopHours } from "@/components/shop-info";
 import { ShopNotes } from "@/components/shop-notes";
 import { ShopStatus } from "@/components/shop-status";
@@ -110,8 +111,8 @@ export default async function ContactPage(props: PageProps<"/contact">) {
         <RequestForm
           artists={artists.map(({ slug, name }) => ({ slug, name }))}
           defaultArtist={defaultArtist}
-          depositAmount={site.depositAmount}
         />
+        <RequestSteps depositAmount={site.depositAmount} />
       </div>
 
       <aside aria-label="Visiting the shop" className="contact-page__aside">

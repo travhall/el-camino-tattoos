@@ -1115,11 +1115,11 @@
     outline-offset: -2px;
   }
 
-  /* Request form (/contact): what it's about, the idea,
-     optional details folded away, how to reach you, then what happens next
-     right above Send. Choosing "A question" hides the tattoo-only parts and
-     swaps the wording, and the phone field shows only for a text reply, all
-     with :has, so it works before scripts run. */
+  /* Request form (/contact): what it's about, the idea, optional details
+     folded away, how to reach you (phone optional), then Send. Choosing "A
+     question" hides the tattoo-only parts and swaps the wording with :has,
+     so it works before scripts run. What happens next is a card beside the
+     form from lg (.request-next); below lg one line under Send says it. */
   /* Fills its column, so its edges line up with the cards around it. */
   .request-form {
     @apply grid gap-fluid-md sm:gap-fluid-lg;
@@ -1153,9 +1153,7 @@
   .request-form:has(input[name="topic"][value="A question"]:checked)
     .request-form__tattoo-only,
   .request-form:not(:has(input[name="topic"][value="A question"]:checked))
-    .request-form__question-only,
-  .request-form:not(:has(input[name="contact-method"][value="Text me"]:checked))
-    .request-form__text-only {
+    .request-form__question-only {
     @apply hidden;
   }
 
@@ -1205,8 +1203,10 @@
     @apply grid justify-items-start gap-fluid-md border-t border-line pt-fluid-md sm:pt-fluid-lg;
   }
 
+  /* Full width on phones; from sm it sits at the right, like the site's
+     other closing actions. */
   .request-form__submit .button {
-    @apply max-sm:w-full;
+    @apply max-sm:w-full sm:justify-self-end;
   }
 
   /* The error count, shown by Send (it's also announced). */
@@ -1214,8 +1214,29 @@
     @apply text-sm font-medium text-error-text;
   }
 
+  /* What happens next (RequestSteps), under the form: read once the form
+     is done, never between the last field and Send. A quiet eyebrow, then
+     the steps as a row from sm, each with its number in gold (like What to
+     expect's). */
+  .request-next {
+    @apply mt-fluid-lg grid gap-fluid-sm border-t border-line pt-fluid-md;
+  }
+
+  /* An h2 in the eyebrow style: the sans, not the headings' display face. */
+  .request-next__heading {
+    @apply font-sans text-sm leading-normal font-medium tracking-wide text-muted uppercase;
+  }
+
   .request-steps {
-    @apply grid list-decimal gap-fluid-3xs pl-5 marker:text-muted;
+    @apply grid list-none gap-fluid-sm text-sm sm:grid-cols-3;
+  }
+
+  .request-steps__item {
+    @apply grid grid-cols-[auto_minmax(0,1fr)] gap-fluid-2xs;
+  }
+
+  .request-steps__number {
+    @apply text-accent-text tabular-nums;
   }
 
   /* One "Add photos" button and a row of square previews, each with a
@@ -1446,6 +1467,16 @@
     @apply hidden size-3 shrink-0 text-accent-mark md:block;
   }
 
+  .shop-promises__line {
+    @apply inline-block;
+  }
+
+  /* What to expect's button sits at the right, as the page's other closing
+     actions do. */
+  .what-to-expect__action {
+    @apply flex justify-end;
+  }
+
   /* Home artists section (ArtistsTeaser; Figma "Artists", 1512 frame):
      the collage, then the copy. Phones stack them; from md they sit side
      by side, the collage taking a little under half until it reaches the
@@ -1476,6 +1507,13 @@
 
   .what-to-expect__text {
     @apply max-w-[24ch];
+  }
+
+  /* Text pages (FAQ, Aftercare): the content follows the hero after the
+     page's own gap, without the hero's bottom padding on top of it (that
+     room suits a hero that ends a screen, not one that leads into text). */
+  .text-page > .hero :is(.hero__content, .hero__body) {
+    @apply pb-0;
   }
 
   /* FAQ (FaqSections): each group's heading beside its questions from lg
@@ -1752,7 +1790,12 @@
       @apply opacity-0;
     }
 
+    & .shop-promises__star {
+      @apply opacity-0;
+    }
+
     /* The mask-rise start state: below its baseline and clipped away. */
+    & .shop-promises__line,
     &.what-to-expect > h2,
     & .artists-teaser__content > h2 {
       translate: 0 130%;
@@ -1825,6 +1868,18 @@
   .reveal-on-view[data-reveal="play"] .what-to-expect__step > * {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)
       calc(var(--reveal-base, 0ms) + 300ms + var(--i, 0) * 120ms) backwards;
+  }
+
+  /* Promises: each line rises from behind its baseline, left to right, and
+     the star before it fades in as it does. */
+  .reveal-on-view[data-reveal="play"] .shop-promises__line {
+    animation: enter-mask-rise var(--duration-entrance) var(--ease-out)
+      calc(var(--reveal-base, 0ms) + var(--i, 0) * 160ms) backwards;
+  }
+
+  .reveal-on-view[data-reveal="play"] .shop-promises__star {
+    animation: enter-fade-up var(--duration-entrance) var(--ease-out)
+      calc(var(--reveal-base, 0ms) + var(--i, 0) * 160ms) backwards;
   }
 
   /* The What to expect button follows the last step's text. */

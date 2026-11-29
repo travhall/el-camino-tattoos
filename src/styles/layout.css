@@ -45,6 +45,7 @@
   /* Anchored links (#...) land below the sticky header row. */
   html {
     scroll-padding-top: 7rem;
+    scroll-behavior: smooth;
   }
 
   .page {

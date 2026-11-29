@@ -19,9 +19,12 @@ import { RadioTabs } from "@/components/ui/radio-tabs";
  *   (opened, or the artist kept outside it, when ?artist= picked one).
  * - Only the description, name and email are required.
  * - Size, colour and timing are choice chips (radios) instead of free text.
- * - "How should we reply?" comes before the phone field, which shows (and
- *   is required) only for a text reply.
- * - What happens next sits right above Send.
+ * - How to reach you is one section: name, email, phone (optional), then
+ *   "How should we reply?" (email or text) last, after the details it
+ *   refers to. The phone field is always shown; choosing a text reply makes
+ *   it required (an inline error on the phone field, never a hidden field).
+ * - What happens next follows the form, under Send (RequestSteps on the
+ *   contact page), so nothing stands between the last field and Send.
  * - One "Add photos" picker for up to three, with thumbnails, that shrinks
  *   each photo to 2000px before sending (phone photos alone used to blow
  *   the 7MB limit). Without scripts the three plain file inputs show.
@@ -72,7 +75,7 @@ const messages: Record<string, { missing: string; invalid?: string }> = {
   },
   message: { missing: "Tell us what you have in mind." },
   question: { missing: "Tell us what you'd like to know." },
-  phone: { missing: "Add a number we can text, or choose email." },
+  phone: { missing: "Add a number so we can text you, or choose email." },
 };
 
 const sizes = ["Small", "Medium", "Large", "Bigger", "Not sure"];
@@ -164,13 +167,10 @@ function ChoiceChips({
 export function RequestForm({
   artists,
   defaultArtist,
-  depositAmount,
 }: {
   artists: readonly Artist[];
   /** An artist's name to preselect (from ?artist= on the page). */
   defaultArtist?: string;
-  /** Shown in "What happens next"; left out when not set. */
-  depositAmount?: number | null;
 }) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
@@ -250,7 +250,7 @@ export function RequestForm({
     }
   }
 
-  // Texting needs a number: the phone field is required only then.
+  // A text reply needs a number: the phone is required only then.
   function syncPhoneRule() {
     const element = form.current;
     const phone = element?.elements.namedItem("phone");
@@ -268,8 +268,8 @@ export function RequestForm({
     syncPhoneRule();
     const control = event.target;
     if (!isControl(control)) return;
-    // Re-check fields that already show an error (the phone also when the
-    // reply method changes), so a message goes as soon as it's fixed.
+    // Re-check fields that already show an error, so a message goes as soon
+    // as it's fixed (the phone also when the reply choice changes).
     const name = control.name === "contact-method" ? "phone" : control.name;
     const field = form.current?.elements.namedItem(name);
     if (!isControl(field)) return;
@@ -600,6 +600,16 @@ export function RequestForm({
             )}
           </Field>
         </div>
+        <Field
+          id="request-phone"
+          label="Phone (optional)"
+          hint="Needed only if you'd like a text back."
+          error={errors.phone}
+        >
+          {(control) => (
+            <input {...control} name="phone" type="tel" autoComplete="tel" />
+          )}
+        </Field>
         <fieldset className="fieldset">
           <legend className="field__label">How should we reply?</legend>
           <ChoiceChips
@@ -608,18 +618,6 @@ export function RequestForm({
             defaultValue="Email me"
           />
         </fieldset>
-        <div className="request-form__text-only">
-          <Field
-            id="request-phone"
-            label="Phone number"
-            hint="The number we should text back."
-            error={errors.phone}
-          >
-            {(control) => (
-              <input {...control} name="phone" type="tel" autoComplete="tel" />
-            )}
-          </Field>
-        </div>
       </section>
 
       {status.state === "error" && (
@@ -629,16 +627,6 @@ export function RequestForm({
       )}
 
       <div className="request-form__submit">
-        <h2 className="heading-4">What happens next</h2>
-        <ol className="request-steps">
-          <li>Send this. It doesn&rsquo;t book anything&nbsp;yet.</li>
-          <li>
-            We reply to set up a free consultation: design, size and price.
-          </li>
-          {depositAmount ? (
-            <li>A ${depositAmount} deposit holds your appointment.</li>
-          ) : null}
-        </ol>
         {status.state === "invalid" && (
           // Seen as well as heard (the live region below speaks it): Send is
           // at the bottom and focus has jumped to the first problem.

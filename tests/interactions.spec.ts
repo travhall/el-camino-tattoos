@@ -324,8 +324,8 @@ test.describe("contact form", () => {
     await page.getByLabel(/covers up or reworks/).check();
     await page.getByLabel("Artist").selectOption("Fixture One");
     await page.getByLabel("Budget").fill("$300 to $500");
+    await page.getByLabel("Phone (optional)").fill("555-0100");
     await page.getByText("Text me", { exact: true }).click();
-    await page.getByLabel("Phone number").fill("555-0100");
     await page.getByRole("button", { name: "Send request" }).click();
 
     await expect(page).toHaveURL(/\/contact\/thanks$/);
@@ -905,15 +905,16 @@ test.describe("contact page", () => {
     await expect(page.getByLabel("What would you like to know?")).toBeVisible();
   });
 
-  test("choosing a text reply makes the phone number required", async ({
+  test("the phone is optional until a text reply is chosen", async ({
     page,
   }) => {
     await open(page, "/contact");
     await page.getByLabel("Describe the tattoo").fill("A swallow");
     await page.getByLabel("Name", { exact: true }).fill("Test");
     await page.getByRole("textbox", { name: "Email" }).fill("test@example.com");
-    const phone = page.getByLabel("Phone number");
-    await expect(phone).toBeHidden();
+    // Always shown, and the reply choice comes after it.
+    const phone = page.getByLabel("Phone (optional)");
+    await expect(phone).toBeVisible();
     await page.getByText("Text me", { exact: true }).click();
     await page.getByRole("button", { name: "Send request" }).click();
     await expect(phone).toBeFocused();

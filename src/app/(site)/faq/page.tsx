@@ -31,7 +31,7 @@ export default async function FaqPage() {
       : null;
 
   return (
-    <div className="stack stack--xl">
+    <div className="stack stack--xl text-page">
       <Hero hero={hero} fallbackHeading="FAQ" />
       <FaqSections sections={sections} />
       {jsonLd && (

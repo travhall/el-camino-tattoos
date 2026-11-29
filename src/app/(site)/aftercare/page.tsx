@@ -18,7 +18,7 @@ export default async function AftercarePage() {
     getAftercare(),
   ]);
   return (
-    <div className="stack stack--xl">
+    <div className="stack stack--xl text-page">
       <Hero hero={hero} fallbackHeading="Aftercare" />
       <AftercareSteps content={content} />
     </div>
