@@ -1823,7 +1823,7 @@
       backwards;
 
     & img {
-      animation: media-settle calc(var(--duration-entrance) * 1.5)
+      animation: media-settle calc(var(--duration-entrance) * 1.35)
         var(--ease-out)
         calc(var(--reveal-base, 0ms) + var(--i, 0) * var(--stagger-entrance))
         backwards;
@@ -1840,7 +1840,7 @@
 
   .reveal-on-view[data-reveal="play"] .artists-teaser__content > * {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)
-      calc(var(--reveal-base, 0ms) + 500ms + var(--i, 0) * 100ms) backwards;
+      calc(var(--reveal-base, 0ms) + 300ms + var(--i, 0) * 100ms) backwards;
 
     &:nth-child(2) {
       --i: 1;
@@ -1885,7 +1885,7 @@
   /* The What to expect button follows the last step's text. */
   .reveal-on-view[data-reveal="play"].what-to-expect > .what-to-expect__action {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)
-      calc(var(--reveal-base, 0ms) + 900ms) backwards;
+      calc(var(--reveal-base, 0ms) + 500ms) backwards;
   }
 
   /* FAQ groups and aftercare steps: the group heading, then each question
@@ -1934,7 +1934,7 @@
 
     & .artist-card > :not(.artist-card__media) {
       animation: enter-fade-up var(--duration-entrance) var(--ease-out)
-        calc(var(--reveal-base, 0ms) + var(--i, 0) * 90ms + 400ms) backwards;
+        calc(var(--reveal-base, 0ms) + var(--i, 0) * 90ms + 200ms) backwards;
     }
   }
 
@@ -1974,16 +1974,16 @@
 
   /* The featured frames open after the details, left to right. */
   /* Starts as the details are still settling, so the whole profile is in
-     by about 2s rather than 2.6s. */
+     by about 1.2s. */
   .featured-work__media {
     --reveal-radius: var(--radius-media);
     animation: media-reveal var(--duration-entrance) var(--ease-in-out)
-      calc(700ms + var(--i, 0) * 100ms) backwards;
+      calc(400ms + var(--i, 0) * 100ms) backwards;
   }
 
   .featured-work__caption {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)
-      calc(900ms + var(--i, 0) * 100ms) backwards;
+      calc(550ms + var(--i, 0) * 100ms) backwards;
   }
 
   .featured-work__item:nth-child(2) {
@@ -1999,16 +1999,16 @@
   .contact-now,
   .contact-page__form,
   .contact-card {
-    animation: enter-fade-up var(--duration-entrance) var(--ease-out)
-      var(--enter-delay, 400ms) backwards;
+    animation: enter-fade-up var(--duration-entrance-quick) var(--ease-out)
+      var(--enter-delay, 100ms) backwards;
   }
 
   .contact-page__form {
-    --enter-delay: 500ms;
+    --enter-delay: 150ms;
   }
 
   .contact-card {
-    --enter-delay: 600ms;
+    --enter-delay: 200ms;
   }
 
   /* The global reduced-motion rule shortens durations, not delays, so the

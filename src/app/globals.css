@@ -24,9 +24,10 @@
   /* Full-screen reveals (the piece viewer). */
   --duration-reveal: 560ms;
   /* Entrances as a block scrolls into view (the home artists collage):
-     slow enough to watch, with a stagger between parts. */
-  --duration-entrance: 1100ms;
-  --stagger-entrance: 220ms;
+     long enough to read as a movement, short enough not to keep anyone
+     waiting, with a short stagger between parts. */
+  --duration-entrance: 750ms;
+  --stagger-entrance: 120ms;
   /* Short entrances for chrome that has to be usable right away (the header). */
   --duration-entrance-quick: 500ms;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);

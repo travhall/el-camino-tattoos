@@ -1,12 +1,12 @@
-name: Artist Two
+name: Andreas White
 specialties:
   - Black & grey
   - Realism
-bio: Demo profile. Replace with the real artist's name, photo and bio.
-instagram: ""
+bio: Demo profile. Replace with the real bio, photo and details.
+instagram: andreaswhitetattoo
 order: 2
 role: resident
-photo: /images/artists/artist-two/photo.avif
+photo: /images/artists/andreas-white/photo.avif
 booking:
   status: waitlist
   note: Demo status. Next dates open in March.

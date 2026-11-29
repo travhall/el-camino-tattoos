@@ -21,7 +21,14 @@ export default function RootLayout({
   return (
     // suppressHydrationWarning: the script below adds data-js to <html>
     // before React hydrates it.
-    <html lang="en" className={fontClasses} suppressHydrationWarning>
+    // data-scroll-behavior: Next turns off the smooth scroll (layout.css)
+    // during route changes, so only in-page #anchor jumps animate.
+    <html
+      lang="en"
+      className={fontClasses}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>

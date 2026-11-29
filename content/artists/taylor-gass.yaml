@@ -1,9 +1,10 @@
-name: Artist Three
-photo: /images/artists/artist-three/photo.avif
+name: Taylor Gass
+photo: /images/artists/taylor-gass/photo.avif
 specialties:
   - Fine line
   - Botanical
-bio: Demo profile. Replace with the real artist's name, photo and bio.
+bio: Demo profile. Replace with the real bio, photo and details.
+instagram: lowdowndirtydogg_
 links: []
 booking:
   status: closed
@@ -13,4 +14,4 @@ favorites:
   - Wildflowers
   - Ferns
 order: 3
-role: resident
+role: apprentice

@@ -84,10 +84,10 @@ export function RevealOnView<T extends ElementType = "div">({
         play(atLoad ? loadDelay : 0);
         observer.disconnect();
       },
-      // Fires once the block's top passes a fifth of the way up the screen,
+      // Fires once the block's top passes a tenth of the way up the screen,
       // however tall the block is (a ratio threshold can't be reached by a
       // block taller than the screen).
-      { rootMargin: "0px 0px -20% 0px" },
+      { rootMargin: "0px 0px -10% 0px" },
     );
     observer.observe(element);
     return () => observer.disconnect();
