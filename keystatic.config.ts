@@ -479,6 +479,11 @@ export default config({
               itemLabel: (props) => props.fields.title.value || "Step",
             },
           ),
+          buttonLabel: fields.text({
+            label: "Button label",
+            description:
+              "A button under the steps that opens the request form. Start it with “Book” (e.g. “Book a free consult”). Leave empty for no button.",
+          }),
         },
         {
           label: "What to expect",

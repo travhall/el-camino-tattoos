@@ -216,6 +216,8 @@ export type HomeContent = {
   steps: {
     heading: string;
     items: readonly { title: string; text: string }[];
+    /** The request-form button under the steps; empty hides it. */
+    buttonLabel: string;
   };
 };
 
@@ -235,6 +237,7 @@ export const getHome = cache(async (): Promise<HomeContent> => {
       items: (entry?.steps.items ?? [])
         .map((item) => ({ title: item.title.trim(), text: item.text.trim() }))
         .filter((item) => item.title),
+      buttonLabel: entry?.steps.buttonLabel.trim() ?? "",
     },
   };
 });

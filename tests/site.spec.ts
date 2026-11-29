@@ -112,7 +112,7 @@ test.describe("shop info", () => {
       hero.getByRole("link", { name: "See our work" }),
     ).toHaveAttribute("href", "/portfolio");
     const promises = page
-      .getByRole("list", { name: "What to expect" })
+      .getByRole("list", { name: "Our promises" })
       .getByRole("listitem");
     await expect(promises).toHaveCount(3);
     // The heading fits the page at every width (no sideways scroll).

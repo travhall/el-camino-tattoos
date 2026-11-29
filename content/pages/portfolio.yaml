@@ -1,5 +1,7 @@
 hero:
+  eyebrow: Our work
   heading: Portfolio
+  intro: Take a look at what we've done and imagine what we can do for you.
   primary: {}
   secondary: {}
   imagePosition: right

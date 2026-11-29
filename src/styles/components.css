@@ -175,8 +175,10 @@
     transition: translate var(--duration-slow) var(--ease-out);
   }
 
+  /* Same sans as the label, in gold and a weight heavier: the weight is the
+     non-colour cue for the current page, which stays rolled. */
   .nav-roll__copy {
-    @apply font-display tracking-wide text-accent-text uppercase;
+    @apply font-semibold text-accent-text;
     translate: 0 110%;
   }
 
@@ -186,11 +188,6 @@
 
   a:is(:hover, :focus-visible, [aria-current]) > .nav-roll > .nav-roll__copy {
     translate: 0 0;
-  }
-
-  /* Being is condensed: caps a few steps up sit near the label's width. */
-  .site-nav .nav-roll__copy {
-    @apply text-lg tracking-wider;
   }
 
   @media (width < 64rem) {
@@ -339,10 +336,6 @@
 
   .site-footer__contact .site-footer__link {
     @apply text-muted hover:underline;
-  }
-
-  .site-footer__nav .nav-roll__copy {
-    @apply text-base;
   }
 
   /* Oversized wordmark filling the band's width (280px in a 1440px band in
@@ -635,8 +628,9 @@
     line-height: inherit;
   }
 
+  /* The name's own Being weight, not the nav copy's semibold. */
   .artist-card__name .nav-roll__copy {
-    @apply font-[inherit] tracking-normal normal-case;
+    font-weight: inherit;
   }
 
   .artist-card:is(:hover, :focus-visible) .nav-roll > .nav-roll__label {
@@ -1436,16 +1430,20 @@
   }
 
   /* The shop's short promises, in a ruled strip under the hero. */
+  /* Home promises: a quiet row in the eyebrow style (small tracked caps,
+     muted), centred, the gold stars between the lines. A breather between
+     the filmstrip and the artists rather than a heading of its own. On
+     phones the lines stack, centred, and the stars drop out. */
   .shop-promises {
-    @apply flex flex-wrap items-center justify-between gap-x-fluid-md gap-y-fluid-2xs border-y border-border py-fluid-sm text-lg tracking-wide uppercase;
+    @apply flex flex-col items-center gap-y-fluid-2xs py-fluid-md text-center text-sm font-medium tracking-wide text-muted uppercase md:flex-row md:flex-wrap md:justify-center md:gap-x-fluid-sm;
   }
 
   .shop-promises__item {
-    @apply flex items-center gap-fluid-md;
+    @apply flex items-center gap-fluid-sm;
   }
 
   .shop-promises__star {
-    @apply size-5 shrink-0 text-accent-mark;
+    @apply hidden size-3 shrink-0 text-accent-mark md:block;
   }
 
   /* Home artists section (ArtistsTeaser; Figma "Artists", 1512 frame):
@@ -1746,6 +1744,7 @@
     & .artists-teaser__content > :not(h2),
     & .artist-card > :not(.artist-card__media),
     & .what-to-expect__step > *,
+    &.what-to-expect > .what-to-expect__action,
     &.closing-panels > *,
     &.faq-section > h2,
     & .faq-question,
@@ -1826,6 +1825,12 @@
   .reveal-on-view[data-reveal="play"] .what-to-expect__step > * {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)
       calc(var(--reveal-base, 0ms) + 300ms + var(--i, 0) * 120ms) backwards;
+  }
+
+  /* The What to expect button follows the last step's text. */
+  .reveal-on-view[data-reveal="play"].what-to-expect > .what-to-expect__action {
+    animation: enter-fade-up var(--duration-entrance) var(--ease-out)
+      calc(var(--reveal-base, 0ms) + 900ms) backwards;
   }
 
   /* FAQ groups and aftercare steps: the group heading, then each question

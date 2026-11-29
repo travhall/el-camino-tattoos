@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { RevealOnView } from "@/components/reveal-on-view";
+import { ButtonLink } from "@/components/ui/button";
 import type { HomeContent } from "@/lib/content";
 
 /**
@@ -34,6 +35,13 @@ export function WhatToExpect({ steps }: { steps: HomeContent["steps"] }) {
           </li>
         ))}
       </ol>
+      {steps.buttonLabel && (
+        <div className="what-to-expect__action">
+          <ButtonLink href="/contact" icon="arrow-up-right">
+            {steps.buttonLabel}
+          </ButtonLink>
+        </div>
+      )}
     </RevealOnView>
   );
 }

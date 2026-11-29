@@ -820,6 +820,7 @@ export default async function StyleGuidePage() {
               { title: "Get tattooed.", text: "Settle in." },
               { title: "Heal it right.", text: "We check in." },
             ],
+            buttonLabel: "Book a free consult",
           }}
         />
       </Section>

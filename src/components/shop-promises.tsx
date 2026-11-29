@@ -5,7 +5,7 @@ export function ShopPromises({ promises }: { promises: readonly string[] }) {
   if (promises.length === 0) return null;
 
   return (
-    <ul className="shop-promises" aria-label="What to expect">
+    <ul className="shop-promises" aria-label="Our promises">
       {promises.map((promise, index) => (
         <li key={promise} className="shop-promises__item">
           {index > 0 && <NauticalStar className="shop-promises__star" />}

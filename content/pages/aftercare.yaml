@@ -1,34 +1,50 @@
 hero:
+  eyebrow: Time to heal
   heading: Aftercare
   intro: >-
-    A tattoo is an open wound for the first couple of weeks. Here's how to
-    look after it so it heals clean and stays sharp. If your artist gave you
+    A tattoo is an open wound for the first couple of weeks. Here's how to look
+    after it so it heals clean and stays sharp. If your artist gave you
     different instructions, follow theirs.
   primary: {}
   secondary: {}
   imagePosition: right
 steps:
   - title: Leave the wrap on
-    text: |-
-      Keep the bandage on for [Tyler to confirm: 2 to 4 hours] after your session. If your artist used a clear adhesive film, leave that on for 3 to 5 days, or as they told you.
+    text: >-
+      Keep the bandage on for [Tyler to confirm: 2 to 4 hours] after your
+      session. If your artist used a clear adhesive film, leave that on for 3 to
+      5 days, or as they told you.
   - title: Wash it gently
-    text: |-
-      Wash your hands first, then rinse the tattoo with lukewarm water and a mild, fragrance-free soap. Use your fingertips, not a cloth or sponge. Pat it dry with a clean paper towel and let it air dry for a few minutes.
+    text: >-
+      Wash your hands first, then rinse the tattoo with lukewarm water and a
+      mild, fragrance-free soap. Use your fingertips, not a cloth or sponge. Pat
+      it dry with a clean paper towel and let it air dry for a few minutes.
   - title: Moisturize lightly
-    text: |-
-      Once it's dry, rub in a thin layer of fragrance-free lotion two or three times a day. Less is more: a tattoo that's too greasy can't breathe and heals slower.
+    text: >-
+      Once it's dry, rub in a thin layer of fragrance-free lotion two or three
+      times a day. Less is more: a tattoo that's too greasy can't breathe and
+      heals slower.
   - title: Let it peel
-    text: |-
-      Flaking and itching are normal, usually from the end of the first week. Don't pick, scratch or peel it; that can pull ink out. A light tap or a little lotion helps the itch.
+    text: >-
+      Flaking and itching are normal, usually from the end of the first week.
+      Don't pick, scratch or peel it; that can pull ink out. A light tap or a
+      little lotion helps the itch.
   - title: Keep it out of water and sun
-    text: |-
-      No baths, pools, hot tubs or lakes for two weeks; short showers are fine. Keep it covered from direct sun while it heals, and use sunscreen on it from then on to keep the colors bright.
+    text: >-
+      No baths, pools, hot tubs or lakes for two weeks; short showers are fine.
+      Keep it covered from direct sun while it heals, and use sunscreen on it
+      from then on to keep the colors bright.
   - title: Give it room
-    text: |-
-      Wear loose, clean clothing over it, change your sheets, and keep pets off it. Tight fabric rubbing on a fresh tattoo slows healing.
+    text: >-
+      Wear loose, clean clothing over it, change your sheets, and keep pets off
+      it. Tight fabric rubbing on a fresh tattoo slows healing.
 warning:
   heading: When to get help
-  text: |-
-    Some redness, swelling and tenderness for the first few days is normal. See a doctor if redness keeps spreading after day three, if it feels hot, if you notice pus, red streaks or a bad smell, or if you run a fever.
+  text: >-
+    Some redness, swelling and tenderness for the first few days is normal. See
+    a doctor if redness keeps spreading after day three, if it feels hot, if you
+    notice pus, red streaks or a bad smell, or if you run a fever.
 
-    Then let us know, so your artist can check on it and help with any touch-up once it has healed. This page is general guidance, not medical advice.
+
+    Then let us know, so your artist can check on it and help with any touch-up
+    once it has healed. This page is general guidance, not medical advice.

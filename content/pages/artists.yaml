@@ -1,4 +1,5 @@
 hero:
+  eyebrow: Our team
   heading: Artists
   intro: >-
     Pick an artist you connect with. Every inquiry comes through the same studio
@@ -9,9 +10,8 @@ hero:
 match:
   heading: Not sure who’s right for you?
   intro: >-
-    Tell us what you’re thinking and we’ll match your idea with the right
-    hands. Each artist keeps their own book, but you only need to knock on one
-    door.
+    Tell us what you’re thinking and we’ll match your idea with the right hands.
+    Each artist keeps their own book, but you only need to knock on one door.
   buttonLabel: Book an appointment
 guests:
   heading: Traveling tattooer?

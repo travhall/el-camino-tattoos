@@ -467,7 +467,7 @@ export function RequestForm({
                 </ul>
               )}
               {photos.length < MAX_PHOTOS && (
-                <label className="button button--secondary photo-picker__add">
+                <label className="button button--secondary button--sm photo-picker__add">
                   <input
                     type="file"
                     accept="image/*"
