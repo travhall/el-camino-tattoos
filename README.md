@@ -77,7 +77,7 @@ Image guidance for editors: about 2400px on the long edge, under 1.5MB. `pnpm ch
 
 ## Deploying to Netlify (one-time setup)
 
-1. **Create the Keystatic GitHub App.** Run `NEXT_PUBLIC_KEYSTATIC_STORAGE=github pnpm dev`, open `/keystatic`, and follow the setup wizard. It writes the four `KEYSTATIC_*` values to a local `.env` (see `.env.example`).
+1. **Create the Keystatic GitHub App.** Run `NEXT_PUBLIC_KEYSTATIC_STORAGE=github pnpm dev`, open `http://127.0.0.1:3000/keystatic/setup` (Keystatic's GitHub mode redirects `localhost` to `127.0.0.1`; `/keystatic` itself only shows "Log in with GitHub", which leads to the same wizard), and follow the setup wizard. It writes the four `KEYSTATIC_*` values to a local `.env` (see `.env.example`).
 2. **Import the repo in Netlify.** `netlify.toml` sets the build command and Node version.
 3. **Add the four env vars** from step 1 in Netlify: Site configuration > Environment variables.
 4. **Update the GitHub App's URLs** to the deployed site once the Netlify URL or custom domain is known. Set the callback URL to `https://<site>/api/keystatic/github/oauth/callback`.
