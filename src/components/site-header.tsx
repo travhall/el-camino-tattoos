@@ -70,7 +70,14 @@ export async function SiteHeader() {
             homepage it is the current page: aria-current, and "El Camino"
             takes the nav's gold. */}
         <NavLink href="/" className="site-header__brand">
-          <span className="site-header__wordmark">El Camino</span>
+          {/* Only "El Camino" rolls over (.nav-roll), not the tagline. On
+              the homepage it stays put in gold (components.css). */}
+          <span className="site-header__wordmark nav-roll">
+            <span className="nav-roll__label">El Camino</span>
+            <span className="nav-roll__copy" aria-hidden="true">
+              El Camino
+            </span>
+          </span>
           <span className="site-header__tagline">Tattoo</span>
         </NavLink>
         <HeaderMenu>

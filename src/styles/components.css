@@ -38,10 +38,36 @@
     transition: color var(--duration-base) var(--ease-out);
   }
 
+  /* The wordmark rolls over like the nav links (.nav-roll), keeping its own
+     face, size and line height; the gold copy is the same Being, not the
+     nav copy's heavier sans. */
+  /* The roll's padding keeps Being's caps clear of its clip; the margins
+     take it back out, so the header is the same height as without it. */
+  .site-header__wordmark.nav-roll {
+    @apply -mt-0.5 -mb-1.5;
+  }
+
+  .site-header__wordmark.nav-roll > * {
+    @apply leading-[inherit];
+  }
+
+  .site-header__wordmark > .nav-roll__copy {
+    font-weight: inherit;
+  }
+
   /* On the homepage the wordmark is the current page (Home isn't in the
-     desktop row), so "El Camino" takes the nav's rolled gold. */
+     desktop row), so "El Camino" takes the nav's gold, but stays put: no
+     roll on hover or focus there, since it leads nowhere new. */
   .site-header__brand[aria-current] .site-header__wordmark {
     @apply text-accent-text;
+  }
+
+  .site-header__brand[aria-current] > .nav-roll > .nav-roll__label {
+    translate: none;
+  }
+
+  .site-header__brand[aria-current] > .nav-roll > .nav-roll__copy {
+    translate: 0 110%;
   }
 
   .site-header__tagline {
