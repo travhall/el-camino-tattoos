@@ -630,26 +630,32 @@
     @apply grid grid-cols-1 gap-fluid-md md:grid-cols-3;
   }
 
+  /* The photo fills the card and the details sit in a surface panel inset
+     over its lower edge. Close to square (the design's 462 x 480), so the
+     panel never covers the face; the portraits are uploaded tall, so
+     object-position keeps faces (their upper third) in the crop. The profile
+     page has the full-height photo. */
   .artist-card {
-    @apply block;
+    @apply relative flex aspect-[77/80] flex-col justify-end overflow-hidden rounded-media p-2;
   }
 
-  /* Landscape (4:3), so a row of cards doesn't take a screen of scrolling;
-     the portraits are uploaded tall, so object-position keeps faces (their
-     upper third) in the crop. The profile page has the full-height photo. */
   .artist-card__media {
-    @apply relative aspect-[4/3] overflow-hidden rounded-media bg-surface;
+    @apply absolute inset-0 overflow-hidden rounded-media bg-surface;
 
     & img {
       @apply object-[50%_25%];
     }
   }
 
+  .artist-card__details {
+    @apply relative flex flex-col items-start gap-fluid-2xs rounded-media bg-surface p-fluid-sm;
+  }
+
   /* Being is tall and condensed, so names are set at the h3 size (text-2xl,
      as in What to expect) to stay easy to read; smaller, it turns to a
      smudge. */
   .artist-card__name {
-    @apply mt-fluid-xs text-2xl leading-tight;
+    @apply text-2xl leading-tight;
   }
 
   /* The name rolls over to a gold copy of itself (same Being face and size,
@@ -743,10 +749,6 @@
 
   .booking-status[data-status="closed"] .status-dot {
     @apply bg-status-closed;
-  }
-
-  .artist-card .booking-status {
-    @apply mt-1;
   }
 
   /* Featured work in the artist profile: three numbered, captioned frames,
