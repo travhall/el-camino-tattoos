@@ -11,8 +11,11 @@ import {
   getArtists,
   getFilmstripPieces,
   getPieces,
+  getSite,
   type HeroContent,
 } from "@/lib/content";
+import { MenuIndex } from "@/components/menu-index";
+import { phoneHref } from "@/lib/site";
 import { ShopPromises } from "@/components/shop-promises";
 import {
   Button,
@@ -246,11 +249,25 @@ export default async function StyleGuidePage() {
   const { config, steps, space } = typeScale;
   const { rolesCss, ramps } = await loadInputs();
   const pairs = checkContrast(rolesCss, ramps);
-  const [artists, filmstrip, pieces] = await Promise.all([
+  const [artists, filmstrip, pieces, site] = await Promise.all([
     getArtists(),
     getFilmstripPieces(),
     getPieces(),
+    getSite(),
   ]);
+
+  // The phone Menu as a numbered index (MenuIndex).
+  const menuItems = [
+    { href: "/", label: "Home" },
+    { href: "/artists", label: "Artists" },
+    { href: "/portfolio", label: "Portfolio" },
+    { href: "/contact", label: "Contact" },
+  ];
+  const menuMore = [
+    { href: "/aftercare", label: "Aftercare" },
+    { href: "/faq", label: "FAQ" },
+  ];
+  const cityLine = [site.city, site.region].filter(Boolean).join(", ");
 
   return (
     <div className="stack stack--xl">
@@ -897,12 +914,83 @@ export default async function StyleGuidePage() {
       <Section id="navigation" title="Navigation">
         <Label>
           Roll-over (NavLink roll): on hover or focus the label rolls up and a
-          gold Being caps copy rolls in from below; the current page stays
-          rolled, its change of typeface the cue. Desktop header and footer; the
-          phone Menu keeps its big caps with an underline. Portfolio is current
-          here.
+          gold semibold copy rolls in from below; the current page stays rolled,
+          its change of weight the cue. Desktop header and footer. Portfolio is
+          current here.
         </Label>
         <NavSample />
+
+        <Label>
+          Phone Menu (MenuIndex): a numbered index in the sans. Home, Artists,
+          Portfolio and Contact are large; Aftercare and FAQ run small and
+          inline beneath. The current page&rsquo;s number becomes a filled gold
+          tab and its label goes gold and semibold: shape and weight, not colour
+          alone. Then Book now, full width, and the shop&rsquo;s address, phone
+          and socials (.menu-contact). Artists is current on the left, FAQ on
+          the right.
+        </Label>
+        <div className="sg-phones">
+          {(["/artists", "/faq"] as const).map((current) => (
+            <div key={current} className="sg-phone">
+              <MenuIndex
+                items={menuItems}
+                more={menuMore}
+                current={current}
+                label={`Menu sample, ${current.slice(1)} current`}
+              />
+              <ButtonLink
+                href="#navigation"
+                icon="arrow-up-right"
+                className="sg-phone__cta"
+              >
+                Book now
+              </ButtonLink>
+              <address className="menu-contact">
+                {site.street && (
+                  <div className="menu-contact__row">
+                    <p className="menu-contact__label">Find us</p>
+                    <div>
+                      <p>{site.street}</p>
+                      {(cityLine || site.postalCode) && (
+                        <p>
+                          {[cityLine, site.postalCode]
+                            .filter(Boolean)
+                            .join(" ")}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+                {site.phone && (
+                  <div className="menu-contact__row">
+                    <p className="menu-contact__label">Call or text</p>
+                    <a href={phoneHref(site.phone)} className="link">
+                      {site.phone}
+                    </a>
+                  </div>
+                )}
+                {site.socials.length > 0 && (
+                  <div className="menu-contact__row">
+                    <p className="menu-contact__label">Follow</p>
+                    <ul className="menu-contact__socials">
+                      {site.socials.map(({ url, label, icon }) => (
+                        <li key={url}>
+                          <IconButtonLink
+                            href={url}
+                            rel="noopener noreferrer"
+                            icon={icon}
+                            label={label}
+                            variant="ghost"
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </address>
+            </div>
+          ))}
+        </div>
       </Section>
 
       <Section id="hero" title="Hero">

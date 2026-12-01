@@ -39,7 +39,7 @@ export function FaqSections({
                 className="faq-question"
                 style={{ "--i": i } as CSSProperties}
               >
-                <h3 className="heading-4 faq-question__title">{q.question}</h3>
+                <h3 className="heading-3 faq-question__title">{q.question}</h3>
                 {q.answer.map((paragraph) => (
                   <p key={paragraph} className="measure">
                     {paragraph}

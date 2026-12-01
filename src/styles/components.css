@@ -154,45 +154,113 @@
     }
   }
 
-  /* Where to find the shop and how to call, at the foot of the phone panel
-     (the topbar and footer carry these on desktop). */
-  .site-header__contact {
-    @apply grid gap-fluid-sm border-t border-line pt-fluid-sm text-sm not-italic lg:hidden;
-  }
-
-  .site-header__contact-label {
-    @apply mb-1 text-muted;
-  }
-
-  .site-header__contact .link {
-    @apply inline-flex items-center;
-  }
-
-  /* In the phone panel the links are big and stacked, so they get room
-     between them (each still a 44px+ target) to be easy to tell apart and
-     hit. */
-  .site-nav {
-    @apply flex flex-col items-start gap-y-fluid-xs lg:order-1 lg:flex-row lg:items-center lg:gap-x-fluid-lg lg:gap-y-0;
-  }
-
-  /* 44px hit area; the current page or section is underlined as well as
-     marked with aria-current, so it isn't conveyed by color alone. In the
-     phone panel the links are set large in the display face. */
-  /* Phone Menu panel: big Being caps, underlined on hover and for the
-     current page. Desktop row (lg): sans text-sm with the roll-over label
-     (.nav-roll) instead. */
-  .site-nav__link {
-    @apply inline-flex min-h-12 shrink-0 items-center font-display text-3xl whitespace-nowrap text-foreground uppercase underline-offset-8 max-lg:hover:underline lg:min-h-11 lg:font-sans lg:text-sm lg:normal-case;
-  }
-
-  /* Aftercare and FAQ: in the phone panel, but not the desktop row (the
-     footer links them there). */
-  .site-nav__link--phone {
+  /* The panel holds both layouts: the desktop row (.site-nav and
+     .site-header__actions, lg up) and the phone Menu (.menu-index, the full
+     width Book now and .menu-contact, below lg). Only one set is ever
+     displayed. */
+  .site-header__menu > :is(.menu-index, .site-header__book, .menu-contact) {
     @apply lg:hidden;
   }
 
-  .site-nav__link[aria-current] {
-    @apply max-lg:underline max-lg:decoration-nav-current max-lg:decoration-2;
+  .site-header__book {
+    @apply w-full justify-center;
+  }
+
+  /* Desktop row: the three main pages, sans text-sm with the roll-over
+     label (.nav-roll); 44px hit areas. */
+  .site-nav {
+    @apply hidden lg:order-1 lg:flex lg:items-center lg:gap-x-fluid-lg;
+  }
+
+  .site-nav__link {
+    @apply inline-flex min-h-11 shrink-0 items-center text-sm whitespace-nowrap text-foreground;
+  }
+
+  /* Menu index (MenuIndex): the phone Menu's links as a numbered flash
+     sheet. A narrow column of numbers beside each main page's label (sans,
+     large); the secondary pages sit small and inline underneath, lined up
+     with the labels. */
+  .menu-index {
+    @apply grid gap-fluid-md;
+    --menu-index-number: 2rem;
+  }
+
+  .menu-index__main {
+    @apply grid gap-fluid-2xs;
+  }
+
+  .menu-index__link {
+    @apply grid min-h-11 grid-cols-[var(--menu-index-number)_1fr] items-baseline gap-x-fluid-xs py-1 text-foreground;
+  }
+
+  .menu-index__number {
+    @apply col-start-1 justify-self-start rounded-sm px-1 text-xs font-medium text-subtle tabular-nums;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .menu-index__label {
+    @apply col-start-2 text-2xl leading-tight font-light;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .menu-index__link:is(:hover, :focus-visible) {
+    & .menu-index__number {
+      @apply text-foreground;
+    }
+
+    & .menu-index__label {
+      @apply text-accent-text;
+    }
+  }
+
+  /* Current page: the number becomes a filled gold tab (a change of shape)
+     and the label goes gold and semibold (a change of weight). */
+  .menu-index__link[aria-current] {
+    & .menu-index__number {
+      @apply bg-nav-current text-on-accent;
+    }
+
+    & .menu-index__label {
+      @apply font-medium text-accent-text;
+    }
+  }
+
+  .menu-index__more {
+    @apply flex flex-wrap gap-x-fluid-md pl-[calc(var(--menu-index-number)+var(--spacing-fluid-xs))];
+  }
+
+  .menu-index__more-link {
+    @apply inline-flex min-h-11 items-center text-lg text-muted hover:text-accent-text;
+
+    &[aria-current] {
+      @apply font-semibold text-accent-text;
+    }
+  }
+
+  /* The foot of the phone Menu: where to find the shop, how to call and
+     where to follow it, as label and value rows. */
+  .menu-contact {
+    @apply grid gap-fluid-sm border-t border-line pt-fluid-lg not-italic;
+  }
+
+  .menu-contact__row {
+    @apply grid grid-cols-2 items-baseline gap-x-fluid-xs;
+  }
+
+  .menu-contact__label {
+    @apply text-muted;
+  }
+
+  /* A standalone target here, so 44px tall; the negative margin keeps the
+     row the height of its text. */
+  .menu-contact__phone {
+    @apply inline-flex min-h-11 items-center justify-self-start;
+  }
+
+  .menu-contact__socials {
+    @apply -my-2 -ml-2.5 flex items-center gap-fluid-3xs self-center;
   }
 
   /* Roll-over label (NavLink roll): the label and a gold Being caps copy
@@ -225,29 +293,15 @@
     translate: 0 0;
   }
 
-  @media (width < 64rem) {
-    .site-nav .nav-roll {
-      @apply overflow-visible py-0;
-    }
-
-    .site-nav .nav-roll__copy {
-      @apply hidden;
-    }
-
-    /* As specific as the rolled rule above, so it wins below lg. */
-    .site-nav .site-nav__link > .nav-roll > .nav-roll__label {
-      translate: none;
-    }
-  }
-
+  /* Desktop row: booking and social, right-aligned. */
   .site-header__actions {
-    @apply flex flex-wrap items-center justify-between gap-fluid-2xs border-t border-line pt-fluid-sm lg:order-3 lg:justify-end lg:border-0 lg:pt-0;
+    @apply hidden lg:order-3 lg:flex lg:items-center lg:justify-end lg:gap-fluid-2xs;
   }
 
-  /* On desktop the label matches the nav links' size (text-sm), as in the
-     design; the button keeps its 44px height. */
+  /* The label matches the nav links' size (text-sm), as in the design; the
+     button keeps its 44px height. */
   .site-header__cta {
-    @apply max-lg:-ml-4 lg:text-sm;
+    @apply text-sm;
   }
 
   .site-header__socials {
@@ -969,7 +1023,7 @@
   }
 
   .viewer__sheet {
-    @apply col-start-1 row-start-2 mx-(--page-gutter) flex items-center justify-between gap-x-fluid-sm rounded-t-panel bg-surface px-fluid-sm pt-fluid-sm pb-[max(var(--spacing-fluid-sm),env(safe-area-inset-bottom))];
+    @apply col-start-1 row-start-2 mx-(--page-gutter) flex items-center justify-between gap-x-fluid-sm rounded-panel bg-surface px-fluid-sm pt-fluid-sm pb-[max(var(--spacing-fluid-sm),env(safe-area-inset-bottom))];
     animation: viewer-sheet var(--duration-slow) var(--ease-out)
       calc(var(--duration-reveal) * 0.4) both;
   }
@@ -1685,44 +1739,42 @@
     }
   }
 
-  /* Phone Menu panel: as it opens, each link rises into place a beat apart,
-     then the booking row and the contact details. The open status isn't
-     repeated here: the topbar above the panel shows it. Keyed
-     to [data-open], so it replays on every open. */
+  /* Phone Menu panel: as it opens, each numbered link rises into place a
+     beat apart, then the small links, Book now and the contact details. The
+     open status isn't repeated here: the topbar above the panel shows it.
+     Keyed to [data-open], so it replays on every open. */
   @media (width < 64rem) {
     .site-header__menu[data-open] {
-      & .site-nav__link,
-      & > :not(.site-nav) {
+      & .menu-index__main > li,
+      & .menu-index__more,
+      & > .site-header__book,
+      & > .menu-contact {
         animation: enter-fade-up var(--duration-entrance-quick) var(--ease-out)
           calc(40ms + var(--menu-i, 0) * 45ms) backwards;
       }
 
-      & .site-nav__link:nth-child(2) {
+      & .menu-index__main > li:nth-child(2) {
         --menu-i: 1;
       }
 
-      & .site-nav__link:nth-child(3) {
+      & .menu-index__main > li:nth-child(3) {
         --menu-i: 2;
       }
 
-      & .site-nav__link:nth-child(4) {
+      & .menu-index__main > li:nth-child(n + 4) {
         --menu-i: 3;
       }
 
-      & .site-nav__link:nth-child(5) {
+      & .menu-index__more {
         --menu-i: 4;
       }
 
-      & .site-nav__link:nth-child(n + 6) {
+      & > .site-header__book {
         --menu-i: 5;
       }
 
-      & > .site-header__actions {
+      & > .menu-contact {
         --menu-i: 6;
-      }
-
-      & > .site-header__contact {
-        --menu-i: 7;
       }
     }
   }

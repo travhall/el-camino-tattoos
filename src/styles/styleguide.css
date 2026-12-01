@@ -133,4 +133,17 @@
   .sg-nav__link {
     @apply inline-flex min-h-11 items-center text-sm text-foreground;
   }
+
+  /* Phone-width frames for the proposed Menu panel. */
+  .sg-phones {
+    @apply grid gap-fluid-md sm:grid-cols-2 lg:max-w-[52rem];
+  }
+
+  .sg-phone {
+    @apply flex max-w-[24rem] flex-col gap-fluid-lg rounded-panel border border-line bg-background p-fluid-md;
+  }
+
+  .sg-phone__cta {
+    @apply w-full justify-center;
+  }
 }

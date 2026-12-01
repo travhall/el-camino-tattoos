@@ -8,8 +8,8 @@ import { usePathname } from "next/navigation";
  * exact match, `"true"` when inside that section (e.g. /portfolio/koi under
  * Portfolio). Styling hangs off the attribute, not a class.
  *
- * `roll` adds the roll-over label (.nav-roll in components.css): a gold
- * Being caps copy that rolls up in place of the label on hover and focus,
+ * `roll` adds the roll-over label (.nav-roll in components.css): a gold,
+ * semibold copy that rolls up in place of the label on hover and focus,
  * and stays rolled for the current page. The copy is hidden from assistive
  * tech, so the link's name is the label once.
  */

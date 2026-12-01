@@ -49,7 +49,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
         className={`contact-now contact-now--${placement}`}
       >
         <div className="contact-now__text">
-          <h2 id={`come-in-${placement}`} className="heading-4">
+          <h2 id={`come-in-${placement}`} className="heading-3">
             Come in or call
           </h2>
           {hasHours(site.hours) && (
@@ -119,7 +119,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
         {visitNow("panel")}
         <div className="contact-card">
           <section aria-labelledby="visit" className="contact-card__block">
-            <h2 id="visit" className="heading-4">
+            <h2 id="visit" className="heading-3">
               Find us
             </h2>
             <ShopAddress site={site} />
@@ -131,7 +131,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
           </section>
           {hasHours(site.hours) && (
             <section aria-labelledby="hours" className="contact-card__block">
-              <h2 id="hours" className="heading-4">
+              <h2 id="hours" className="heading-3">
                 Hours
               </h2>
               <ShopHours site={site} />

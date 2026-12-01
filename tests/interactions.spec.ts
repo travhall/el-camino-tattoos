@@ -723,6 +723,10 @@ test("phone header: the Menu button opens the nav and Escape closes it", async (
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(nav.getByRole("link", { name: "Artists" })).toBeVisible();
+  // The numbered index: the number is decoration, so the name is the label.
+  await expect(
+    nav.getByRole("link", { name: "Home", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
   // Full-screen overlay: the page behind is locked and inert.
   await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
   await expect(page.locator("main")).toHaveAttribute("inert", "");

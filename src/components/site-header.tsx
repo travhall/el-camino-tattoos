@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeaderMenu } from "@/components/header-menu";
+import { MenuIndex } from "@/components/menu-index";
 import { NauticalStar } from "@/components/nautical-star";
 import { NavLink } from "@/components/nav-link";
 import { ShopStatus } from "@/components/shop-status";
@@ -12,7 +13,8 @@ import { phoneHref } from "@/lib/site";
  * Site navigation, shared by the header and the footer, in the design's
  * order. `phoneOnly` links are in the phone Menu panel and the footer but
  * not the desktop header row, which keeps to the three main pages (the
- * wordmark is the way home there).
+ * wordmark is the way home there). In the phone Menu, Home and the three
+ * main pages are the large numbered index and the rest run small beneath.
  */
 export const navLinks = [
   { href: "/", label: "Home", phoneOnly: true },
@@ -33,6 +35,11 @@ export async function SiteHeader() {
   const cityLine = [site.city, site.region].filter(Boolean).join(", ");
   const hasStatus = Boolean(site.walkInNote) || hasHours(site.hours);
   const hasTopbar = hasStatus || Boolean(cityLine || site.phone);
+  const desktopLinks = navLinks.filter((link) => !("phoneOnly" in link));
+  const inMenuMain = (link: (typeof navLinks)[number]) =>
+    !("phoneOnly" in link) || link.href === "/";
+  const menuMain = navLinks.filter(inMenuMain);
+  const menuMore = navLinks.filter((link) => !inMenuMain(link));
 
   return (
     <header className="site-header">
@@ -81,22 +88,22 @@ export async function SiteHeader() {
           <span className="site-header__tagline">Tattoo</span>
         </NavLink>
         <HeaderMenu>
+          {/* Desktop row: the three main pages with the roll-over label. */}
           <nav aria-label="Primary" className="site-nav">
-            {navLinks.map((link) => (
+            {desktopLinks.map((link) => (
               <NavLink
                 key={link.href}
                 href={link.href}
-                className={
-                  "phoneOnly" in link
-                    ? "site-nav__link site-nav__link--phone"
-                    : "site-nav__link"
-                }
+                className="site-nav__link"
                 roll
               >
                 {link.label}
               </NavLink>
             ))}
           </nav>
+          {/* Phone Menu panel: the numbered index (only one of the two
+              navs is ever displayed, so only one is in the a11y tree). */}
+          <MenuIndex items={menuMain} more={menuMore} />
           <div className="site-header__actions">
             {/* Points at /contact until a booking flow exists. */}
             <ButtonLink
@@ -123,14 +130,23 @@ export async function SiteHeader() {
               </ul>
             )}
           </div>
-          {(site.street || site.phone) && (
-            <address className="site-header__contact">
+          {/* Phone Menu: the main action, full width. */}
+          <ButtonLink
+            href="/contact"
+            icon="arrow-up-right"
+            className="site-header__book"
+          >
+            <span className="lg:hidden">Request a consultation</span>
+            <span className="hidden lg:inline">Book now</span>
+          </ButtonLink>
+          {/* Phone Menu: where to find the shop, how to call and where to
+              follow it (the topbar and footer carry these on desktop). */}
+          {(site.street || site.phone || site.socials.length > 0) && (
+            <address className="menu-contact">
               {site.street && (
-                <div className="mb-2 flex flex-row gap-2">
-                  <div className="basis-1/2">
-                    <p className="site-header__contact-label">Find us</p>
-                  </div>
-                  <div className="basis-1/2">
+                <div className="menu-contact__row">
+                  <p className="menu-contact__label">Find us</p>
+                  <div>
                     <p>{site.street}</p>
                     {(cityLine || site.postalCode) && (
                       <p>
@@ -141,15 +157,32 @@ export async function SiteHeader() {
                 </div>
               )}
               {site.phone && (
-                <div className="flex flex-row gap-2">
-                  <div className="basis-1/2">
-                    <p className="site-header__contact-label">Call or text</p>
-                  </div>
-                  <div className="basis-1/2">
-                    <a href={phoneHref(site.phone)} className="link">
-                      {site.phone}
-                    </a>
-                  </div>
+                <div className="menu-contact__row">
+                  <p className="menu-contact__label">Call or text</p>
+                  <a
+                    href={phoneHref(site.phone)}
+                    className="link menu-contact__phone"
+                  >
+                    {site.phone}
+                  </a>
+                </div>
+              )}
+              {site.socials.length > 0 && (
+                <div className="menu-contact__row">
+                  <p className="menu-contact__label">Follow</p>
+                  <ul className="menu-contact__socials">
+                    {site.socials.map(({ url, label, icon }) => (
+                      <li key={url}>
+                        <IconButtonLink
+                          href={url}
+                          rel="noopener noreferrer"
+                          icon={icon}
+                          label={label}
+                          variant="ghost"
+                        />
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </address>

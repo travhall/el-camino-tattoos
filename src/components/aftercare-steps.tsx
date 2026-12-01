@@ -32,7 +32,7 @@ export function AftercareSteps({
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div className="aftercare-step__body">
-                <h2 className="heading-4 aftercare-step__title">
+                <h2 className="heading-3 aftercare-step__title">
                   {step.title}
                 </h2>
                 {step.text.map((paragraph) => (
