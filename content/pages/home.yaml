@@ -24,11 +24,11 @@ artists:
   buttonLabel: Meet the team
   photos:
     - image: /images/home/artists/photos/0/image.avif
-      alt: Resident artist, Andreas White working on a client.
-    - image: /images/home/artists/photos/1/image.jpg
-      alt: Shop owner Tyler Morse hard at work
-    - image: /images/home/artists/photos/2/image.avif
       alt: Shop apprentice, Taylor Gass looking good.
+    - image: /images/home/artists/photos/1/image.avif
+      alt: Resident artist, Andreas White working on a client.
+    - image: /images/home/artists/photos/2/image.jpg
+      alt: Shop owner Tyler Morse hard at work
 steps:
   heading: What to expect
   items:
