@@ -522,6 +522,12 @@ export default async function StyleGuidePage() {
       </Section>
 
       <Section id="buttons" title="Buttons">
+        <Label>
+          Hover or focus rolls the label over like the nav: a semibold copy
+          rises in its place, gold on secondary and ghost, the button&rsquo;s
+          own ink on primary. Link buttons underline instead; disabled and
+          pending ones don&rsquo;t move.
+        </Label>
         <div className="cluster">
           <Button>Primary</Button>
           <Button variant="secondary">Secondary</Button>

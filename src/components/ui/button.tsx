@@ -46,21 +46,41 @@ export function buttonClasses({
     .join(" ");
 }
 
+/**
+ * The label rolls over on hover and focus like the nav's (.button-roll in
+ * components.css): a semibold copy rises in its place. The copy is hidden
+ * from assistive tech, so the button's name is the label once. The link
+ * variant doesn't roll; it underlines instead.
+ */
 function ButtonContent({
+  variant = "primary",
   icon,
   iconPosition = "end",
   children,
-}: Pick<Options, "icon" | "iconPosition"> & { children?: React.ReactNode }) {
-  if (!icon) return <>{children}</>;
+}: Pick<Options, "variant" | "icon" | "iconPosition"> & {
+  children?: React.ReactNode;
+}) {
+  const label =
+    variant === "link" || children == null ? (
+      children
+    ) : (
+      <span className="button-roll">
+        <span className="button-roll__label">{children}</span>
+        <span className="button-roll__copy" aria-hidden="true">
+          {children}
+        </span>
+      </span>
+    );
+  if (!icon) return <>{label}</>;
   const glyph = <Icon name={icon} className="button__icon" />;
   return iconPosition === "start" ? (
     <>
       {glyph}
-      {children}
+      {label}
     </>
   ) : (
     <>
-      {children}
+      {label}
       {glyph}
     </>
   );
@@ -93,7 +113,7 @@ export function Button({
       aria-disabled={pending || undefined}
       {...props}
     >
-      <ButtonContent icon={icon} iconPosition={iconPosition}>
+      <ButtonContent variant={variant} icon={icon} iconPosition={iconPosition}>
         {children}
       </ButtonContent>
     </button>
@@ -111,7 +131,7 @@ export function ButtonLink({
 }: Options & React.ComponentProps<typeof Link>) {
   return (
     <Link className={buttonClasses({ variant, size, className })} {...props}>
-      <ButtonContent icon={icon} iconPosition={iconPosition}>
+      <ButtonContent variant={variant} icon={icon} iconPosition={iconPosition}>
         {children}
       </ButtonContent>
     </Link>

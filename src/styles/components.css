@@ -588,6 +588,43 @@
     }
   }
 
+  /* Roll-over label (ButtonContent): the nav's roll (.nav-roll) on buttons,
+     for continuity. Label and a semibold copy share one clipped cell, sized
+     to the wider of the two so nothing shifts; hover or focus slides the
+     label up and out as the copy rises. Only while the button is live (not
+     disabled or pending). On the filled primary the copy keeps the button's
+     own ink (gold on the light fill would fail contrast); the outline and
+     ghost buttons roll to gold like the nav. Reduced motion collapses the
+     slide through the global rule, so the end state still shows. */
+  .button-roll {
+    @apply inline-grid justify-items-center overflow-hidden;
+  }
+
+  .button-roll > * {
+    @apply col-start-1 row-start-1;
+    transition: translate var(--duration-slow) var(--ease-out);
+  }
+
+  .button-roll__copy {
+    @apply font-semibold;
+    translate: 0 110%;
+  }
+
+  :is(.button--secondary, .button--ghost) .button-roll__copy {
+    @apply text-accent-text;
+  }
+
+  .button:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)
+    > .button-roll {
+    & > .button-roll__label {
+      translate: 0 -110%;
+    }
+
+    & > .button-roll__copy {
+      translate: 0 0;
+    }
+  }
+
   .button--sm {
     @apply min-h-9 px-3 py-1 text-sm;
   }
@@ -1589,7 +1626,7 @@
   }
 
   .what-to-expect__number {
-    @apply text-lg text-accent-text;
+    @apply font-display text-xl text-accent-text;
   }
 
   .what-to-expect__title {
@@ -1642,7 +1679,7 @@
   }
 
   .aftercare-step__number {
-    @apply text-lg text-accent-text tabular-nums;
+    @apply font-display text-xl text-accent-text tabular-nums;
   }
 
   .aftercare-step__body {
