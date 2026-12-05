@@ -22,6 +22,9 @@ artists:
     We’re all local, working-class people, and we’re guessing you are too. If
     not, no worries, all are welcome here.
   buttonLabel: Meet the team
+  photos:
+    - image: /images/home/artists/photos/0/image.avif
+      alt: Shop owner Tyler Morse hard at work
 steps:
   heading: What to expect
   items:
