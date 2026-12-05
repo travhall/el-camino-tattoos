@@ -3,6 +3,7 @@ import { cache } from "react";
 import config from "../../keystatic.config";
 import { dayHours, type WeeklyHours, weekdays } from "./hours";
 import { type SocialLink, type SocialPlatform, socialLink } from "./socials";
+import { versionedImageSrc } from "./versioned-src";
 
 const reader = createReader(process.cwd(), config);
 
@@ -211,6 +212,8 @@ export type HomeContent = {
     heading: string;
     intro: string;
     buttonLabel: string;
+    /** Up to three collage photos; empty falls back to the artists' photos. */
+    photos: readonly { src: string; alt: string }[];
   };
   /** The numbered steps at the foot of the page; no items hides it. */
   steps: {
@@ -231,6 +234,16 @@ export const getHome = cache(async (): Promise<HomeContent> => {
       heading: entry?.artists.heading.trim() ?? "",
       intro: entry?.artists.intro.trim() ?? "",
       buttonLabel: entry?.artists.buttonLabel.trim() ?? "",
+      photos: await Promise.all(
+        (entry?.artists.photos ?? [])
+          .map((photo) => ({ src: photo.image ?? "", alt: photo.alt.trim() }))
+          .filter((photo) => photo.src && photo.alt)
+          .slice(0, 3)
+          .map(async (photo) => ({
+            ...photo,
+            src: await versionedImageSrc(photo.src),
+          })),
+      ),
     },
     steps: {
       heading: entry?.steps.heading.trim() ?? "",

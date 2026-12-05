@@ -5,11 +5,11 @@ import type { Artist, HomeContent } from "@/lib/content";
 
 /**
  * The home page's artists section (design: Figma, Ideation page,
- * "Artists"): a collage of up to three artist photos beside an eyebrow,
- * heading, intro and a link to /artists. The photos come from the first
- * three artists (by order) that have one, placed top right, left, then the
- * wide one bottom right. The copy is edited under Pages → Home → Artists
- * section in Keystatic; an empty eyebrow or intro is hidden, and an empty
+ * "Artists"): a collage of up to three photos beside an eyebrow, heading,
+ * intro and a link to /artists. The photos are picked under Pages → Home →
+ * Artists section → Photos in Keystatic, placed top right, left, then the
+ * wide one bottom right; with none picked, the first three artists (by
+ * order) that have a photo fill in. The copy is edited in the same section; an empty eyebrow or intro is hidden, and an empty
  * heading or button label falls back. The first time the section scrolls
  * into view the photos open one after another and the copy follows
  * (RevealOnView). Styles are .artists-teaser in components.css.
@@ -21,9 +21,12 @@ export function ArtistsTeaser({
   artists: readonly Artist[];
   content: HomeContent["artists"];
 }) {
-  const photos = artists.flatMap((artist) =>
-    artist.photo ? [{ ...artist, photo: artist.photo }] : [],
-  );
+  const photos =
+    content.photos.length > 0
+      ? content.photos
+      : artists.flatMap((artist) =>
+          artist.photo ? [{ src: artist.photo, alt: artist.name }] : [],
+        );
 
   return (
     <RevealOnView
@@ -33,11 +36,11 @@ export function ArtistsTeaser({
     >
       {photos.length > 0 && (
         <div className="artists-teaser__collage">
-          {photos.slice(0, 3).map((artist) => (
-            <div key={artist.slug} className="artists-teaser__photo">
+          {photos.slice(0, 3).map((photo) => (
+            <div key={photo.src} className="artists-teaser__photo">
               <Photo
-                src={artist.photo}
-                alt={artist.name}
+                src={photo.src}
+                alt={photo.alt}
                 fill
                 sizes="(min-width: 1024px) 360px, 60vw"
                 className="image-cover"

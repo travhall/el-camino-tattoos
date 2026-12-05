@@ -12,6 +12,19 @@ const nextConfig: NextConfig = {
   // in a Netlify function, which shipped without content/ and rendered empty.
   outputFileTracingIncludes: { "/**": ["./content/**/*"] },
   experimental: { turbopackFileSystemCacheForDev: false },
+  images: {
+    // Local images are Keystatic uploads under /images, plus the styleguide's
+    // samples under /demo. Only the home
+    // artists photos carry a ?v= content hash (src/lib/versioned-src.ts),
+    // because Keystatic reuses their slot-based filenames; everything else
+    // must have no query string.
+    localPatterns: [
+      { pathname: "/images/home/**" },
+      { pathname: "/images/**", search: "" },
+      // Styleguide samples (public/demo).
+      { pathname: "/demo/**", search: "" },
+    ],
+  },
 };
 
 export default nextConfig;

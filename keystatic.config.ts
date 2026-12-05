@@ -93,13 +93,17 @@ function heroField(label: string) {
 }
 
 // Once the GitHub App exists, its public slug is set (in Netlify), and edits
-// commit to GitHub, which triggers a rebuild. Without it (local dev, CI),
-// edits write straight to the working tree. The slug is a NEXT_PUBLIC_ var so
-// the client and server bundles agree. To run the one-time GitHub App setup
-// from `pnpm dev`, set NEXT_PUBLIC_KEYSTATIC_STORAGE=github.
+// commit to GitHub, which triggers a rebuild. Without it (CI), edits write
+// straight to the working tree. `pnpm dev` always writes to the working tree,
+// even with the slug in .env, so edits show up locally at once instead of
+// landing on GitHub and needing a pull. The slug is a NEXT_PUBLIC_ var and
+// NODE_ENV is inlined, so the client and server bundles agree. To try GitHub
+// mode (or run the one-time GitHub App setup) from `pnpm dev`, set
+// NEXT_PUBLIC_KEYSTATIC_STORAGE=github.
 const useGitHub =
-  Boolean(process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG) ||
-  process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === "github";
+  process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === "github" ||
+  (Boolean(process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG) &&
+    process.env.NODE_ENV !== "development");
 
 // Netlify sets NETLIFY=true in every build and runtime context on its
 // platform (local dev, local `next build`, and other CI runners never set
@@ -454,6 +458,29 @@ export default config({
             description:
               "Goes to the Artists page. Leave empty for “Meet the team”.",
           }),
+          photos: fields.array(
+            fields.object({
+              image: fields.image({
+                label: "Photo",
+                directory: "public/images/home",
+                publicPath: "/images/home/",
+                validation: { isRequired: true },
+              }),
+              alt: fields.text({
+                label: "Description",
+                description:
+                  "What the photo shows, for screen readers. e.g. “Taylor tattooing a forearm”.",
+                validation: { length: { min: 1 } },
+              }),
+            }),
+            {
+              label: "Photos",
+              description:
+                "Up to three, in this order: top right, left, then the wide one bottom right. Tall photos suit the first two. Leave empty to use the artists' own photos.",
+              itemLabel: (props) => props.fields.alt.value || "Photo",
+              validation: { length: { max: 3 } },
+            },
+          ),
         },
         {
           label: "Artists section",

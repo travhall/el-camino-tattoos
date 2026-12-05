@@ -23,7 +23,7 @@ artists:
     not, no worries, all are welcome here.
   buttonLabel: Meet the team
   photos:
-    - image: /images/home/artists/photos/0/image.jpg
+    - image: /images/home/artists/photos/0/image.avif
       alt: Shop owner Tyler Morse hard at work
     - image: /images/home/artists/photos/1/image.avif
       alt: Resident artist, Andreas White working on a client.
