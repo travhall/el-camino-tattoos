@@ -563,7 +563,8 @@
      collapses the transition, so the end state still shows, just without the
      travel. */
   .button__icon {
-    @apply size-[1.125em] shrink-0 transition-transform motion-reduce:transition-none;
+    @apply size-[1.125em] shrink-0 motion-reduce:transition-none;
+    transition-property: transform, translate, rotate, scale, color;
     transition-duration: var(--duration-base);
     transition-timing-function: var(--ease-out);
   }
@@ -650,13 +651,14 @@
     }
   }
 
-  /* Icon-only outline and ghost buttons (social links, the viewer's
-     controls) turn gold on hover and focus, like the roll-over labels on
-     their text siblings; the icon's own nudge still plays. Primary keeps
-     its ink, as its label does. */
-  .button--icon:is(.button--secondary, .button--ghost):not(:disabled):not(
+  /* On outline and ghost buttons the icon turns gold on hover and focus with
+     the rolled-over label (the arrow on Book now, social links, the viewer's
+     controls), and alongside its own nudge. Primary keeps its ink, as its
+     label does. */
+  :is(.button--secondary, .button--ghost):not(:disabled):not(
       [aria-disabled="true"]
-    ):is(:hover, :focus-visible) {
+    ):is(:hover, :focus-visible)
+    .button__icon {
     @apply text-accent-text;
   }
 
