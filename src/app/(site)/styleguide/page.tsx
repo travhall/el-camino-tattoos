@@ -155,6 +155,7 @@ const roleGroups = [
       { name: "nav-current", note: "UI: current nav indicator" },
       { name: "chip-border", note: "UI: filter chip edge" },
       { name: "chip-hover", note: "UI: filter chip, hovered" },
+      { name: "chip-hover-border", note: "UI: hovered chip edge" },
       { name: "chip-selected-bg", note: "UI: selected chip fill" },
       { name: "chip-selected-fg", note: "UI: selected chip label" },
       { name: "chip-selected-border", note: "UI: selected chip edge" },

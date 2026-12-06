@@ -720,12 +720,13 @@
   }
 
   .filter-chip {
-    @apply inline-flex min-h-11 items-center rounded-control border border-chip-border px-4 py-1.5 text-sm hover:bg-chip-hover;
+    @apply inline-flex min-h-11 items-center rounded-control border border-chip-border px-4 py-1.5 text-sm transition-colors hover:border-chip-hover-border hover:bg-chip-hover motion-reduce:transition-none;
+    transition-duration: var(--duration-fast);
   }
 
   /* Selected state is fill AND weight, not color alone. */
   .filter-chip[aria-current="page"] {
-    @apply border-chip-selected-border bg-chip-selected-bg font-semibold text-chip-selected-fg;
+    @apply border-chip-selected-border bg-chip-selected-bg font-semibold text-chip-selected-fg hover:bg-chip-selected-bg;
   }
 
   /* Artists */
@@ -1178,9 +1179,11 @@
 
   /* Radios drawn as chips (RequestForm). The radio itself is visually
      hidden but still focusable; the label is the 44px target. A chip is a
-     pill with a radio dot, so it never reads as a button: selected is a
-     raised fill, an ink edge, a filled gold dot AND weight (never the solid
-     ink fill of the primary button), and focus rings the whole chip. */
+     pill with a radio dot, so it never reads as a button. Chips are navy,
+     like links (chip-* tokens): hover edges the chip in link blue; selected
+     is a deep navy fill, a blue edge, a filled blue dot AND weight (never the
+     solid ink fill of the primary button). Focus rings the whole chip,
+     3px out so the ring stays apart from the blue edge. */
   /* py-1 holds room for the chips' 4px hit extensions (a fieldset clips
      them otherwise). */
   .choice-list {
@@ -1191,7 +1194,7 @@
      and rows wrap 8px apart, so neighbors' hit areas meet without
      overlapping. */
   .choice-chip {
-    @apply relative isolate inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-chip-border py-1 pr-3 pl-2.5 text-xs transition-colors hover:bg-chip-hover motion-reduce:transition-none;
+    @apply relative isolate inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-chip-border py-1 pr-3 pl-2.5 text-xs transition-colors hover:border-chip-hover-border hover:bg-chip-hover motion-reduce:transition-none;
     transition-duration: var(--duration-fast);
   }
 
@@ -1206,7 +1209,7 @@
     @apply sr-only;
   }
 
-  /* The dot: an empty ring, filled gold with a gap when chosen. */
+  /* The dot: an empty ring, filled blue with a gap when chosen. */
   .choice-chip::before {
     @apply size-3 shrink-0 rounded-full border border-chip-border;
     content: "";
@@ -1223,7 +1226,7 @@
 
   .choice-chip:has(:focus-visible) {
     outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   /* Tabs (RadioTabs): one choice that swaps what follows, as radios so it
