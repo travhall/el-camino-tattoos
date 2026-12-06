@@ -36,7 +36,7 @@ pnpm type-scale
 
 ## Figma
 
-The Figma file (colors, type and space scale, motion, layout tokens, and the Button, form field and filter chip components) is a mirror of the code, not a source. After changing a role, a ramp pin, the type scale or a layout value, run:
+The Figma file (colors, type and space scale, motion, layout tokens, and the Button, form field, filter chip and choice chip components, plus the contact form) is a mirror of the code, not a source. After changing a role, a ramp pin, the type scale or a layout value, run:
 
 ```bash
 pnpm figma-manifest
