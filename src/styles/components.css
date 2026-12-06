@@ -182,7 +182,7 @@
      with the labels. */
   .menu-index {
     @apply grid gap-fluid-md;
-    --menu-index-number: 2rem;
+    --menu-index-number: 2.75rem;
   }
 
   .menu-index__main {
@@ -194,10 +194,8 @@
   }
 
   .menu-index__number {
-    @apply col-start-1 justify-self-start rounded-sm px-1 text-xs font-medium text-subtle tabular-nums;
-    transition:
-      background-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
+    @apply col-start-1 justify-self-start px-1 text-xs font-medium text-subtle tabular-nums;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   .menu-index__label {
@@ -215,11 +213,13 @@
     }
   }
 
-  /* Current page: the number becomes a filled gold tab (a change of shape)
-     and the label goes gold and semibold (a change of weight). */
+  /* Current page: the number sits on a gold brush (.brush-number, a change
+     of shape; sans like the other numbers, the brush in the nav-current
+     token) and the label goes gold and semibold (a change of weight). */
   .menu-index__link[aria-current] {
     & .menu-index__number {
-      @apply bg-nav-current text-on-accent;
+      @apply -my-2 h-[2.2em] self-center px-0 font-sans text-on-accent;
+      --brush-fill: var(--nav-current);
     }
 
     & .menu-index__label {
@@ -650,6 +650,16 @@
     }
   }
 
+  /* Icon-only outline and ghost buttons (social links, the viewer's
+     controls) turn gold on hover and focus, like the roll-over labels on
+     their text siblings; the icon's own nudge still plays. Primary keeps
+     its ink, as its label does. */
+  .button--icon:is(.button--secondary, .button--ghost):not(:disabled):not(
+      [aria-disabled="true"]
+    ):is(:hover, :focus-visible) {
+    @apply text-accent-text;
+  }
+
   /* Portfolio grid and tiles */
   .piece-grid {
     @apply grid grid-cols-2 gap-fluid-xs md:grid-cols-3 lg:grid-cols-4;
@@ -739,7 +749,7 @@
   }
 
   .artist-card__details {
-    @apply relative flex flex-col items-start gap-fluid-2xs rounded-media bg-surface p-fluid-sm;
+    @apply relative flex flex-col items-start gap-fluid-2xs rounded-media bg-surface p-fluid-sm shadow-inner;
   }
 
   /* Being is tall and condensed, so names are set at the h3 size (text-2xl,
@@ -1626,7 +1636,7 @@
   }
 
   .what-to-expect__number {
-    @apply font-display text-xl text-accent-text;
+    @apply self-start text-xl;
   }
 
   .what-to-expect__title {
@@ -1668,18 +1678,80 @@
     @apply grid scroll-mt-8 gap-fluid-2xs border-b border-line py-fluid-sm first:pt-0 last:border-b-0;
   }
 
-  /* Aftercare (AftercareSteps): numbered steps, the number in gold beside
-     each, then the "When to get help" note in the warning role. */
+  /* Brush number (What to expect, Aftercare): the step number in the
+     display face on a swipe of gold paint. The paint is one of five brush
+     shapes from Figma (public/brushes/paint-1..5.svg, outlined, run through
+     SVGO), used as a mask at its own proportions so its color is the accent role and nothing in
+     the SVG; the five cycle by position in the list. The second mask layer
+     is a soft-edged gradient that the scroll entrance slides across, so the
+     paint goes on left to right (brush-paint, below), and the number rises
+     onto it after. Decorative: the whole number is aria-hidden, the list
+     order carries the meaning. In forced colors the paint (a background)
+     is dropped and the number shows as plain text. */
+  .brush-number {
+    @apply relative isolate inline-grid aspect-(--brush-ratio,46/36) h-[1.3em] place-items-center font-display leading-none text-on-accent;
+
+    &::before {
+      @apply absolute inset-0 -z-1;
+      background-color: var(--brush-fill, var(--accent));
+      content: "";
+      mask-image:
+        var(--brush), linear-gradient(90deg, #000 45%, transparent 55%);
+      mask-size:
+        100% 100%,
+        250% 100%;
+      mask-position:
+        0 0,
+        0 0;
+      mask-repeat: no-repeat;
+      mask-composite: intersect;
+    }
+  }
+
+  :nth-child(5n + 1) > .brush-number,
+  .menu-index__main > :nth-child(5n + 1) .brush-number {
+    --brush: url("/brushes/paint-1.svg");
+    --brush-ratio: 45.5/36.2;
+  }
+
+  :nth-child(5n + 2) > .brush-number,
+  .menu-index__main > :nth-child(5n + 2) .brush-number {
+    --brush: url("/brushes/paint-2.svg");
+    --brush-ratio: 44/36.6;
+  }
+
+  :nth-child(5n + 3) > .brush-number,
+  .menu-index__main > :nth-child(5n + 3) .brush-number {
+    --brush: url("/brushes/paint-3.svg");
+    --brush-ratio: 36/36;
+  }
+
+  :nth-child(5n + 4) > .brush-number,
+  .menu-index__main > :nth-child(5n + 4) .brush-number {
+    --brush: url("/brushes/paint-4.svg");
+    --brush-ratio: 53.4/35.1;
+  }
+
+  :nth-child(5n + 5) > .brush-number,
+  .menu-index__main > :nth-child(5n + 5) .brush-number {
+    --brush: url("/brushes/paint-5.svg");
+    --brush-ratio: 38.3/36.1;
+  }
+
+  /* Aftercare (AftercareSteps): numbered steps, the number on a gold brush
+     beside each, then the "When to get help" note in the warning role. */
   .aftercare-steps {
     @apply grid list-none gap-fluid-md md:grid-cols-2;
   }
 
+  /* The number column is as wide as the widest brush (2em of text-xl), so
+     every step's text starts at the same line whichever brush it gets. */
   .aftercare-step {
-    @apply grid grid-cols-[auto_minmax(0,1fr)] items-start gap-fluid-sm border-t border-line pt-fluid-sm;
+    @apply grid grid-cols-[calc(var(--text-xl)*2)_minmax(0,1fr)] items-start gap-fluid-sm border-t border-line pt-fluid-sm;
   }
 
   .aftercare-step__number {
-    @apply font-display text-xl text-accent-text tabular-nums;
+    @apply text-xl tabular-nums;
   }
 
   .aftercare-step__body {
@@ -1788,6 +1860,20 @@
       & > .menu-contact {
         animation: enter-fade-up var(--duration-entrance-quick) var(--ease-out)
           calc(40ms + var(--menu-i, 0) * 45ms) backwards;
+      }
+
+      & .menu-index__link[aria-current] .brush-number {
+        --brush-delay: calc(190ms + var(--menu-i, 0) * 45ms);
+
+        &::before {
+          animation: brush-paint var(--duration-entrance-quick) var(--ease-out)
+            var(--brush-delay) backwards;
+        }
+
+        & > .brush-number__label {
+          animation: enter-fade-up var(--duration-entrance-quick)
+            var(--ease-out) calc(var(--brush-delay) + 150ms) backwards;
+        }
       }
 
       & .menu-index__main > li:nth-child(2) {
@@ -1907,13 +1993,20 @@
 
     & .artists-teaser__content > :not(h2),
     & .artist-card > :not(.artist-card__media),
-    & .what-to-expect__step > *,
+    & .what-to-expect__step > :not(.brush-number),
     &.what-to-expect > .what-to-expect__action,
     &.closing-panels > *,
     &.faq-section > h2,
     & .faq-question,
-    &.aftercare-steps > * {
+    &.aftercare-steps > * > :not(.brush-number),
+    & .brush-number__label {
       @apply opacity-0;
+    }
+
+    & .brush-number::before {
+      mask-position:
+        0 0,
+        100% 0;
     }
 
     & .shop-promises__star {
@@ -1991,9 +2084,29 @@
   /* What to expect: after the heading, each step's text fades up, left to
      right, a beat apart. The cells themselves stay put, so the hairline color behind them
      never shows as a block. */
-  .reveal-on-view[data-reveal="play"] .what-to-expect__step > * {
+  .what-to-expect__step {
+    --brush-delay: calc(var(--reveal-base, 0ms) + 300ms + var(--i, 0) * 120ms);
+  }
+
+  .reveal-on-view[data-reveal="play"]
+    .what-to-expect__step
+    > :not(.brush-number) {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)
-      calc(var(--reveal-base, 0ms) + 300ms + var(--i, 0) * 120ms) backwards;
+      calc(var(--brush-delay) + 300ms) backwards;
+  }
+
+  /* Brush numbers: the paint goes on left to right from --brush-delay, the
+     number rises onto it once most of the paint is down. */
+  .reveal-on-view[data-reveal="play"] .brush-number {
+    &::before {
+      animation: brush-paint var(--duration-entrance) var(--ease-out)
+        var(--brush-delay, var(--reveal-base, 0ms)) backwards;
+    }
+
+    & > .brush-number__label {
+      animation: enter-fade-up var(--duration-entrance-quick) var(--ease-out)
+        calc(var(--brush-delay, var(--reveal-base, 0ms)) + 200ms) backwards;
+    }
   }
 
   /* Promises: each line rises from behind its baseline, left to right, and
@@ -2017,10 +2130,20 @@
   /* FAQ groups and aftercare steps: the group heading, then each question
      (or each step) fades up a beat apart. */
   .reveal-on-view[data-reveal="play"].faq-section > h2,
-  .reveal-on-view[data-reveal="play"] .faq-question,
-  .reveal-on-view[data-reveal="play"].aftercare-steps > * {
+  .reveal-on-view[data-reveal="play"] .faq-question {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)
       calc(var(--reveal-base, 0ms) + min(var(--i, 0), 5) * 100ms) backwards;
+  }
+
+  .aftercare-step {
+    --brush-delay: calc(var(--reveal-base, 0ms) + min(var(--i, 0), 5) * 100ms);
+  }
+
+  .reveal-on-view[data-reveal="play"].aftercare-steps
+    > *
+    > :not(.brush-number) {
+    animation: enter-fade-up var(--duration-entrance) var(--ease-out)
+      calc(var(--brush-delay) + 300ms) backwards;
   }
 
   .reveal-on-view[data-reveal="play"] .faq-question {
@@ -2184,6 +2307,16 @@
   from {
     opacity: 0;
     translate: 0 -0.5rem;
+  }
+}
+
+/* The brush's gradient layer slides from covering nothing to covering the
+   whole shape, so the paint appears left to right with a soft wet edge. */
+@keyframes brush-paint {
+  from {
+    mask-position:
+      0 0,
+      100% 0;
   }
 }
 

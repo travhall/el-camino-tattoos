@@ -28,8 +28,13 @@ export function AftercareSteps({
               className="aftercare-step"
               style={{ "--i": index } as CSSProperties}
             >
-              <span className="aftercare-step__number" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
+              <span
+                className="aftercare-step__number brush-number"
+                aria-hidden="true"
+              >
+                <span className="brush-number__label">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
               </span>
               <div className="aftercare-step__body">
                 <h2 className="heading-3 aftercare-step__title">

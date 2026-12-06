@@ -65,8 +65,8 @@
  *   link-* ............... text, hover: pale navy plus bold weight, no
  *                          resting underline. Navy is shared with the
  *                          focus ring.
- *   nav-current .......... the current page's filled number tab in the
- *                          phone Menu (MenuIndex); text on it is on-accent
+ *   nav-current .......... the brush behind the current page's number in
+ *                          the phone Menu (MenuIndex); text on it is on-accent
  *   chip-* ............... border, hover, selected-bg, selected-fg,
  *                          selected-border, selected-mark (the radio dot).
  *                          Selected is a raised fill with an ink edge, never

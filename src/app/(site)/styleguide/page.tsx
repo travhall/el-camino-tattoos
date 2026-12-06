@@ -831,7 +831,9 @@ export default async function StyleGuidePage() {
         <Label>
           What to expect, at the foot of the homepage (Pages → Home). One panel
           split by hairlines: one column on phones, two from sm, five from lg.
-          Sample copy.
+          Each number sits on a gold brush (five shapes from Figma, cycling;
+          Aftercare uses the same): as the section scrolls in, the paint goes on
+          left to right and the number rises onto it. Sample copy.
         </Label>
         <WhatToExpect
           steps={{

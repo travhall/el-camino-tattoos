@@ -27,8 +27,11 @@ export function WhatToExpect({ steps }: { steps: HomeContent["steps"] }) {
             className="what-to-expect__step"
             style={{ "--i": index } as CSSProperties}
           >
-            <span className="what-to-expect__number" aria-hidden="true">
-              {index + 1}
+            <span
+              className="what-to-expect__number brush-number"
+              aria-hidden="true"
+            >
+              <span className="brush-number__label">{index + 1}</span>
             </span>
             <h3 className="what-to-expect__title">{item.title}</h3>
             {item.text && <p className="what-to-expect__text">{item.text}</p>}
