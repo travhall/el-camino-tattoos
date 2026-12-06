@@ -97,4 +97,22 @@
   .image-contain {
     @apply object-contain;
   }
+
+  /* Paper grain: dark specks only (public/textures/grain-dark.svg, black
+     noise with the noise as alpha), multiplied over the element's own fill,
+     so it can only deepen a colour, never lift it. Sits above the fill and
+     below the content (a negative z-index inside the element's own
+     stacking context). Strength: --grain-opacity. */
+  .grain {
+    @apply relative isolate;
+  }
+
+  .grain::after {
+    @apply pointer-events-none absolute inset-0 -z-10 rounded-[inherit];
+    content: "";
+    background-image: url("/textures/grain-dark.svg");
+    background-size: 240px;
+    mix-blend-mode: multiply;
+    opacity: var(--grain-opacity, 0.6);
+  }
 }

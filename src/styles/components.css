@@ -685,6 +685,33 @@
     @apply scale-[1.02];
   }
 
+  /* Work photos (grid tiles, featured work, the homepage filmstrip) rest
+     warm-toned and turn true colour on hover or keyboard focus. Only where
+     hover exists: touch screens always show true colour. The lightbox and
+     piece page are always true colour. The tone is --photo-rest-filter:
+     desaturated with a touch of sepia, so black and grey work still shifts,
+     sepia to neutral. */
+  :root {
+    --photo-rest-filter: grayscale(0.7) sepia(0.35) brightness(0.9);
+  }
+
+  @media (hover: hover) {
+    :is(.piece-tile__image, .featured-work__image, .filmstrip__frame img) {
+      filter: var(--photo-rest-filter);
+      transition-property: transform, translate, scale, rotate, filter;
+      transition-duration: var(--duration-slow);
+      transition-timing-function: var(--ease-out);
+    }
+
+    :is(
+      .piece-tile:is(:hover, :focus-visible) .piece-tile__image,
+      .featured-work__link:is(:hover, :focus-visible) .featured-work__image,
+      .filmstrip__frame:is(:hover, :focus-visible) img
+    ) {
+      filter: none;
+    }
+  }
+
   /* Filmstrip: a three-column grid of frames on phones and tablets. From lg,
      one row of equal frames; the hovered or keyboard-focused frame grows to
      three shares and the others narrow to make room, so the row keeps its
@@ -720,13 +747,15 @@
   }
 
   .filter-chip {
-    @apply inline-flex min-h-11 items-center rounded-control border border-chip-border px-4 py-1.5 text-sm transition-colors hover:border-chip-hover-border hover:bg-chip-hover motion-reduce:transition-none;
+    @apply inline-flex min-h-11 items-center rounded-control border border-chip-border px-4 py-1.5 text-sm transition-colors hover:border-filter-chip-hover-border hover:bg-filter-chip-hover-bg motion-reduce:transition-none;
     transition-duration: var(--duration-fast);
   }
 
-  /* Selected state is fill AND weight, not color alone. */
+  /* Hover is the form chips' navy (something to pick); the current filter
+     is gold like the nav and tabs (where you are), with a gold tint, edge
+     and label AND weight, not color alone. */
   .filter-chip[aria-current="page"] {
-    @apply border-chip-selected-border bg-chip-selected-bg font-semibold text-chip-selected-fg hover:bg-chip-selected-bg;
+    @apply border-filter-chip-current-border bg-filter-chip-current-bg font-semibold text-filter-chip-current-fg hover:border-filter-chip-current-border hover:bg-filter-chip-current-bg;
   }
 
   /* Artists */
@@ -740,7 +769,45 @@
      object-position keeps faces (their upper third) in the crop. The profile
      page has the full-height photo. */
   .artist-card {
-    @apply relative flex aspect-[77/80] flex-col justify-end overflow-hidden rounded-media p-2;
+    @apply relative flex aspect-77/80 flex-col justify-end overflow-hidden rounded-media p-2;
+  }
+
+  /* Gold frame on card links (artist cards, Portfolio tiles, featured work,
+     the homepage filmstrip): on hover or keyboard focus a 1px gold line
+     draws around the photo clockwise from the top-left corner, following
+     the corner radius, and undraws when the pointer leaves. An overlay
+     above the photo (so the focus outline stays free), masked by a conic
+     gradient whose angle (--frame-sweep, registered in globals.css)
+     transitions from 0 to 360deg. It draws in with ease-in-out over
+     --duration-slow, like a pen that starts and finishes gently, and
+     undraws faster (--duration-base, ease-out) so a passing pointer
+     leaves no trail. Gold marks only what you can act on; static lines
+     stay quiet. Reduced motion: the global rule makes the sweep instant. */
+  :is(
+    .artist-card,
+    .piece-tile__media,
+    .featured-work__media,
+    .filmstrip__frame
+  )::after {
+    @apply pointer-events-none absolute inset-0 z-10 rounded-[inherit] border border-accent-mark;
+    content: "";
+    mask-image: conic-gradient(
+      from -45deg,
+      #000 var(--frame-sweep),
+      transparent var(--frame-sweep)
+    );
+    transition: --frame-sweep var(--duration-base) var(--ease-out);
+  }
+
+  :is(
+    .artist-card:is(:hover, :focus-visible),
+    .piece-tile:is(:hover, :focus-visible) .piece-tile__media,
+    .featured-work__link:is(:hover, :focus-visible) .featured-work__media,
+    .filmstrip__frame:is(:hover, :focus-visible)
+  )::after {
+    --frame-sweep: 360deg;
+    transition-duration: var(--duration-slow);
+    transition-timing-function: var(--ease-in-out);
   }
 
   .artist-card__media {
@@ -752,7 +819,7 @@
   }
 
   .artist-card__details {
-    @apply relative flex flex-col items-start gap-fluid-2xs rounded-media bg-surface p-fluid-sm shadow-inner;
+    @apply relative flex flex-col items-start gap-fluid-2xs rounded-media bg-surface p-fluid-sm inset-shadow-sink inset-shadow-inner-shadow;
   }
 
   /* Being is tall and condensed, so names are set at the h3 size (text-2xl,
@@ -921,7 +988,7 @@
   }
 
   .closing-panel {
-    @apply flex flex-col gap-fluid-sm rounded-panel bg-surface p-fluid-lg;
+    @apply flex flex-col gap-fluid-sm rounded-panel border border-accent-ground-line bg-accent-ground p-fluid-lg;
   }
 
   /* relative + overflow: the quiet panel's star sits cropped in a corner. */
@@ -940,7 +1007,7 @@
   /* Overlapping round portraits, each ringed in the panel's fill so the
      overlap reads as separate faces. */
   .closing-panel__face {
-    @apply relative -ml-3 size-14 overflow-hidden rounded-full bg-surface-raised ring-4 ring-surface first:ml-0;
+    @apply relative -ml-3 size-14 overflow-hidden rounded-full bg-surface-raised ring-4 ring-accent-ground first:ml-0;
   }
 
   .closing-panel__star {
@@ -1528,7 +1595,7 @@
   }
 
   .hero__content {
-    @apply flex min-w-0 flex-col items-start justify-center lg:py-fluid-xl;
+    @apply flex min-w-0 flex-col items-start justify-center lg:pt-fluid-xl lg:pb-fluid-sm;
   }
 
   /* h1 size by default; the homepage sets it at the display size (below). */
@@ -1632,12 +1699,16 @@
     @apply flex flex-col gap-fluid-md pb-fluid-xl;
   }
 
+  .what-to-expect__header {
+    @apply grid gap-fluid-2xs;
+  }
+
   .what-to-expect__list {
     @apply grid gap-px overflow-clip rounded-panel border border-border bg-border sm:grid-cols-2 lg:grid-cols-5;
   }
 
   .what-to-expect__step {
-    @apply flex flex-col gap-fluid-2xs bg-background p-fluid-md sm:last:odd:col-span-2 lg:last:odd:col-span-1;
+    @apply flex flex-col gap-fluid-2xs bg-surface p-fluid-md sm:last:odd:col-span-2 lg:last:odd:col-span-1;
   }
 
   .what-to-expect__number {
@@ -1744,7 +1815,9 @@
   }
 
   /* Aftercare (AftercareSteps): numbered steps, the number on a gold brush
-     beside each, then the "When to get help" note in the warning role. */
+     beside each, then the "When to get help" note on the oxblood ground
+     (with .grain). No gold on oxblood: the pairing reads as the local
+     university's maroon and gold. */
   .aftercare-steps {
     @apply grid list-none gap-fluid-md md:grid-cols-2;
   }
@@ -1764,11 +1837,11 @@
   }
 
   .aftercare-help {
-    @apply grid gap-fluid-2xs rounded-panel border-l-2 border-warning bg-warning-soft p-fluid-md;
+    @apply grid gap-fluid-2xs rounded-panel border border-accent-ground-line bg-accent-ground p-fluid-md;
   }
 
   .aftercare-help__heading {
-    @apply text-warning-text;
+    @apply text-foreground;
   }
 
   .artists-teaser {
@@ -2133,7 +2206,27 @@
   }
 
   /* FAQ groups and aftercare steps: the group heading, then each question
-     (or each step) fades up a beat apart. */
+     (or each step) fades up a beat apart. Their rules fade in with
+     them (border-color from transparent), so the lines don't sit on the
+     page alone while the text animates. */
+  :is(
+      html[data-js] .reveal-on-view,
+      .reveal-on-view[data-reveal="pending"]
+    ):not([data-reveal="play"], [data-reveal="shown"]):is(
+      .faq-section,
+      .aftercare-steps
+    ) {
+    &.faq-section,
+    & .aftercare-step {
+      @apply border-transparent;
+    }
+  }
+
+  .faq-section,
+  .aftercare-step {
+    transition: border-color var(--duration-entrance) var(--ease-out)
+      var(--brush-delay, var(--reveal-base, 0ms));
+  }
   .reveal-on-view[data-reveal="play"].faq-section > h2,
   .reveal-on-view[data-reveal="play"] .faq-question {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)

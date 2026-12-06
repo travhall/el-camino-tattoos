@@ -50,7 +50,10 @@ export default async function ArtistsPage() {
           Side by side from lg, rising in one after the other as they
           scroll into view. Copy from Pages → Artists in Keystatic. */}
       <RevealOnView className="closing-panels">
-        <section aria-labelledby="match-heading" className="closing-panel">
+        <section
+          aria-labelledby="match-heading"
+          className="closing-panel grain"
+        >
           {/* The crew's faces, overlapping: decorative, the cards above name them. */}
           {faces.length > 1 && (
             <div className="closing-panel__faces" aria-hidden="true">

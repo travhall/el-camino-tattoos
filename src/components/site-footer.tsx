@@ -16,7 +16,7 @@ export async function SiteFooter() {
   const site = await getSite();
 
   return (
-    <footer className="site-footer scroll-reveal">
+    <footer className="site-footer scroll-reveal grain">
       <div className="site-footer__inner scroll-reveal__content">
         <div className="site-footer__top">
           <div className="site-footer__contact">

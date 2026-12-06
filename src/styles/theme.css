@@ -20,6 +20,9 @@
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
   --color-scrim: var(--scrim);
+  --color-inner-shadow: var(--inner-shadow-color);
+  --color-accent-ground: var(--accent-ground);
+  --color-accent-ground-line: var(--accent-ground-line);
   --color-veil: var(--veil);
   --color-outline: var(--outline);
   --color-border: var(--border);
@@ -56,6 +59,11 @@
   --color-chip-border: var(--chip-border);
   --color-chip-hover: var(--chip-hover);
   --color-chip-hover-border: var(--chip-hover-border);
+  --color-filter-chip-hover-bg: var(--filter-chip-hover-bg);
+  --color-filter-chip-hover-border: var(--filter-chip-hover-border);
+  --color-filter-chip-current-bg: var(--filter-chip-current-bg);
+  --color-filter-chip-current-fg: var(--filter-chip-current-fg);
+  --color-filter-chip-current-border: var(--filter-chip-current-border);
   --color-chip-selected-bg: var(--chip-selected-bg);
   --color-chip-selected-fg: var(--chip-selected-fg);
   --color-chip-selected-border: var(--chip-selected-border);
@@ -81,6 +89,11 @@
  *   rounded-full         only round things: status dots, avatars, icons
  */
 @theme {
+  /* Inset shadow for panels sunk into a card (inset-shadow-sink). Shape
+     only: color it with inset-shadow-inner-shadow/<opacity>, which
+     replaces the placeholder black. Deeper: raise the y offset and blur;
+     softer: lower them or the opacity. */
+  --inset-shadow-sink: inset 0 0 16px 0 rgb(0 0 0 / 0.5);
   --radius-control: 0.5rem;
   --radius-media: 0.75rem;
   --radius-panel: 1rem;

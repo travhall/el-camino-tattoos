@@ -9,6 +9,15 @@
 @import "../styles/components.css";
 @import "../styles/styleguide.css";
 
+/* The sweep angle of the gold frame on card links (.frame-sweep in
+   components.css). Registered so it can transition; top level, since
+   @property can't sit inside a cascade layer. */
+@property --frame-sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 @theme inline {
   --font-sans: var(--font-hanken-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-display:
@@ -19,8 +28,8 @@
 /* Motion tokens. Components read these instead of hard-coding timings. */
 :root {
   --duration-fast: 120ms;
-  --duration-base: 200ms;
-  --duration-slow: 320ms;
+  --duration-base: 240ms;
+  --duration-slow: 480ms;
   /* Full-screen reveals (the piece viewer). */
   --duration-reveal: 560ms;
   /* Entrances as a block scrolls into view (the home artists collage):
@@ -84,8 +93,9 @@
 /* Portfolio filter (the keyed ViewTransition around PieceGrid): the old
    grid sinks and fades out as one; the new grid shows at once with no
    animation of its own, because its tiles are hidden until RevealOnView
-   plays their entrance, timed (loadDelay 450ms) to start just after the
-   old grid finishes (320ms). So the cards leave, then the new set opens in. */
+   plays their entrance, timed (PieceGrid's loadDelay, 500ms) to start just
+   after the old grid finishes (--duration-slow, 480ms); keep the two in
+   step. So the cards leave, then the new set opens in. */
 ::view-transition-old(.grid-swap) {
   animation: grid-out var(--duration-slow) ease-in both;
 }

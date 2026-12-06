@@ -46,7 +46,7 @@
   }
 
   .eyebrow {
-    @apply text-sm font-medium tracking-wide text-muted uppercase;
+    @apply text-sm font-medium tracking-wide text-accent-text uppercase;
   }
 
   .muted {

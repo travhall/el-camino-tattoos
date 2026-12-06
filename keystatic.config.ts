@@ -490,6 +490,10 @@ export default config({
       ),
       steps: fields.object(
         {
+          eyebrow: fields.text({
+            label: "Eyebrow",
+            description: "Small gold label above the heading. Optional.",
+          }),
           heading: fields.text({
             label: "Heading",
             description: "Leave empty for “What to expect”.",

@@ -17,9 +17,12 @@ export function WhatToExpect({ steps }: { steps: HomeContent["steps"] }) {
       aria-labelledby="expect-heading"
       className="what-to-expect"
     >
-      <h2 id="expect-heading" className="heading-1">
-        {steps.heading || "What to expect"}
-      </h2>
+      <div className="what-to-expect__header">
+        {steps.eyebrow && <p className="eyebrow">{steps.eyebrow}</p>}
+        <h2 id="expect-heading" className="heading-1">
+          {steps.heading || "What to expect"}
+        </h2>
+      </div>
       <ol className="what-to-expect__list">
         {steps.items.map((item, index) => (
           <li

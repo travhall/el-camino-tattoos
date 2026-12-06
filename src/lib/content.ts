@@ -217,6 +217,8 @@ export type HomeContent = {
   };
   /** The numbered steps at the foot of the page; no items hides it. */
   steps: {
+    /** Small gold label above the heading; empty hides it. */
+    eyebrow: string;
     heading: string;
     items: readonly { title: string; text: string }[];
     /** The request-form button under the steps; empty hides it. */
@@ -246,6 +248,7 @@ export const getHome = cache(async (): Promise<HomeContent> => {
       ),
     },
     steps: {
+      eyebrow: entry?.steps.eyebrow.trim() ?? "",
       heading: entry?.steps.heading.trim() ?? "",
       items: (entry?.steps.items ?? [])
         .map((item) => ({ title: item.title.trim(), text: item.text.trim() }))

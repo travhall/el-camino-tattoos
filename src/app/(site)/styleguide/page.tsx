@@ -156,6 +156,13 @@ const roleGroups = [
       { name: "chip-border", note: "UI: filter chip edge" },
       { name: "chip-hover", note: "UI: filter chip, hovered" },
       { name: "chip-hover-border", note: "UI: hovered chip edge" },
+      { name: "accent-ground", note: "oxblood: the one secondary ground" },
+      { name: "accent-ground-line", note: "hairlines on oxblood" },
+      { name: "filter-chip-hover-bg", note: "UI: hovered filter fill" },
+      { name: "filter-chip-hover-border", note: "UI: hovered filter edge" },
+      { name: "filter-chip-current-bg", note: "UI: current filter fill" },
+      { name: "filter-chip-current-fg", note: "UI: current filter label" },
+      { name: "filter-chip-current-border", note: "UI: current filter edge" },
       { name: "chip-selected-bg", note: "UI: selected chip fill" },
       { name: "chip-selected-fg", note: "UI: selected chip label" },
       { name: "chip-selected-border", note: "UI: selected chip edge" },
@@ -800,12 +807,13 @@ export default async function StyleGuidePage() {
 
       <Section id="panels" title="Closing panels">
         <Label>
-          The foot of the Artists page (Pages → Artists). Filled panel for
-          clients with the main button; outlined panel for guest artists with a
-          secondary one. Side by side from lg.
+          The foot of the Artists page (Pages → Artists). Oxblood panel
+          (accent-ground, with grain) for clients with the main button; an
+          outlined panel for guest artists with a secondary one. Side by side
+          from lg.
         </Label>
         <div className="closing-panels">
-          <div className="closing-panel">
+          <div className="closing-panel grain">
             <h3>Not sure who&rsquo;s right for you?</h3>
             <p className="closing-panel__text">
               Tell us what you&rsquo;re thinking and we&rsquo;ll match your idea
@@ -838,6 +846,7 @@ export default async function StyleGuidePage() {
         </Label>
         <WhatToExpect
           steps={{
+            eyebrow: "How it works",
             heading: "What to expect",
             items: [
               { title: "Send your idea.", text: "Pictures help." },
@@ -887,8 +896,8 @@ export default async function StyleGuidePage() {
       <Section id="aftercare" title="Aftercare">
         <Label>
           AftercareSteps (Pages → Aftercare): numbered steps, two columns from
-          md, then the &ldquo;When to get help&rdquo; note in the warning role.
-          Sample copy.
+          md, then the &ldquo;When to get help&rdquo; note on oxblood (with
+          grain). Sample copy.
         </Label>
         <AftercareSteps
           loadDelay={0}

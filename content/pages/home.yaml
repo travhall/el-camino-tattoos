@@ -30,6 +30,7 @@ artists:
     - image: /images/home/artists/photos/2/image.avif
       alt: Shop apprentice, Taylor Gass looking good.
 steps:
+  eyebrow: How it works
   heading: What to expect
   items:
     - title: Send your idea or stop by.

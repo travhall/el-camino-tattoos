@@ -9,7 +9,8 @@
  * accent: brass (the gold ramp, re-pinned). The neutrals are one-off hex
  * values computed in OKLCH; the ramps they replace (paper, ink) stay in
  * palette.css for reference only. Red is error only, green is "open" only,
- * navy is what you can act on: the focus ring, text links and chips.
+ * navy is what you can act on: the focus ring, text links, chips and
+ * hovered filters. Gold marks where you are (nav, tabs, current filter).
  *   sunken  L.135  topbar, footer, wells
  *   page    L.175  background
  *   surface L.23   cards, inputs, step panel
@@ -74,11 +75,23 @@
  *                          blue; selected is a deep navy fill, a link-blue
  *                          edge and dot, AND semibold. Never the solid ink
  *                          fill of the primary button.
+ *   filter-chip-* ........ Portfolio's artist filter (links, not radios):
+ *                          hover-bg, hover-border take the form chips' navy;
+ *                          current-bg, -fg, -border are gold, like the
+ *                          nav's and the tabs' current state, plus semibold.
  *   tab-current .......... underline under the chosen tab (RadioTabs)
  *   selection-* .......... selected text: bg, fg
  *   focus-ring ........... keyboard focus outline
  *   status-* ............. open, waitlist, closed: dots and labels for shop
  *                          hours and artists' books (pair with text, not color alone)
+ *   accent-ground ........ oxblood, the one secondary ground: a section
+ *                          fill (with grain), foreground and muted text on
+ *                          top, one area per page, never near the form
+ *   accent-ground-line ... hairlines between cells on accent-ground
+ *   inner-shadow-color ... inset shadow that sinks a panel into the page
+ *                          (artist card details); apply the opacity where
+ *                          it is used. Tailwind's default (5% black) is
+ *                          invisible on the dark surfaces.
  *   frame-shadow-color ... hard offset shadow behind the hero photo frame (dark
  *                          only; matches the page background in light, so invisible)
  */
@@ -139,6 +152,11 @@
   --chip-selected-fg: var(--foreground);
   --chip-selected-border: var(--link-text);
   --chip-selected-mark: var(--link-text);
+  --filter-chip-hover-bg: var(--chip-selected-bg);
+  --filter-chip-hover-border: var(--chip-hover-border);
+  --filter-chip-current-bg: var(--accent-soft);
+  --filter-chip-current-fg: var(--accent-text);
+  --filter-chip-current-border: var(--accent-mark);
   --tab-current: var(--accent-mark);
   --selection-bg: var(--accent);
   --selection-fg: var(--on-accent);
@@ -147,4 +165,14 @@
   --status-waitlist: var(--warning);
   --status-closed: var(--muted);
   --frame-shadow-color: var(--surface-sunken);
+  --inner-shadow-color: var(--surface-sunken);
+
+  /* Oxblood: the one secondary ground (2026-12-06). A deep, saturated
+     section fill a touch above the page's lightness, always with grain
+     (.grain), at most one area per page: the Artists page's main closing
+     panel and the Aftercare "When to get help" note. Foreground and muted text on
+     top. Decoration only: it is not the error red, so keep it off the form.
+     accent-ground-line is the hairline between cells on it. */
+  --accent-ground: #330405;
+  --accent-ground-line: #501817;
 }
