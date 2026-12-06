@@ -61,7 +61,8 @@
  * component can be recolored without changing a role. Each one points at a
  * role by default; point it at a ramp step to break away (the primary button's
  * hover does). Recolor the button here, not by changing a role.
- *   button-primary-* ..... bg, fg (label), hover, border (3:1 edge)
+ *   button-primary-* ..... bg, fg (label), hover (gold), hover-on-ground
+ *                          (cream, on oxblood), border (3:1 edge)
  *   button-secondary-* ... border, fg, hover
  *   link-* ............... text, hover: pale navy plus bold weight, no
  *                          resting underline. Navy is shared with the
@@ -137,7 +138,12 @@
   /* Bone: the foreground as a fill, so it never collides with a status color. */
   --button-primary-bg: var(--foreground);
   --button-primary-fg: var(--background);
-  --button-primary-hover: #d9d2ca;
+  /* Hover fills gold (2026-12-06), like every other hover that turns gold
+     (nav, outline and ghost labels, icons, card frames); the dark label
+     stays. On the oxblood panel it stays cream (hover-on-ground): gold on
+     oxblood reads as the local university's maroon and gold. */
+  --button-primary-hover: var(--accent);
+  --button-primary-hover-on-ground: #d9d2ca;
   --button-primary-border: var(--foreground);
   --button-secondary-border: var(--outline);
   --button-secondary-fg: var(--foreground);

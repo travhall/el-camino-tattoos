@@ -544,6 +544,21 @@
     transition-duration: var(--duration-fast);
   }
 
+  /* The primary's edge follows its gold hover fill, so no cream rim shows
+     around it. On the oxblood panel the hover stays cream (see roles.css). */
+  .button:not(.button--secondary, .button--ghost, .button--link):not(
+      :disabled
+    ):not([aria-disabled="true"]):hover {
+    @apply border-button-primary-hover;
+  }
+
+  .closing-panel:not(.closing-panel--quiet)
+    .button:not(.button--secondary, .button--ghost, .button--link):not(
+      :disabled
+    ):not([aria-disabled="true"]):hover {
+    @apply border-button-primary-hover-on-ground bg-button-primary-hover-on-ground;
+  }
+
   .button--secondary {
     @apply border border-button-secondary-border bg-transparent text-button-secondary-fg not-disabled:not-aria-disabled:hover:bg-button-secondary-hover;
   }
@@ -993,7 +1008,7 @@
 
   /* relative + overflow: the quiet panel's star sits cropped in a corner. */
   .closing-panel--quiet {
-    @apply relative overflow-hidden border border-line bg-transparent;
+    @apply relative overflow-hidden border border-line bg-surface;
 
     & > :not(.closing-panel__star) {
       @apply relative;

@@ -142,7 +142,14 @@ const roleGroups = [
     roles: [
       { name: "button-primary-bg", note: "UI: primary button fill" },
       { name: "button-primary-fg", note: "UI: primary button label" },
-      { name: "button-primary-hover", note: "UI: primary button, hovered" },
+      {
+        name: "button-primary-hover",
+        note: "UI: primary button, hovered (gold)",
+      },
+      {
+        name: "button-primary-hover-on-ground",
+        note: "UI: primary hovered on oxblood (cream)",
+      },
       { name: "button-primary-border", note: "UI: primary button edge" },
       { name: "button-secondary-border", note: "UI: secondary button edge" },
       { name: "button-secondary-fg", note: "UI: secondary button label" },
