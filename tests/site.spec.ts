@@ -90,7 +90,21 @@ test.describe("shop info", () => {
     await expect(topbar.getByText("Opens tomorrow at 12pm")).toBeVisible();
   });
 
-  test("the homepage hero shows the editable eyebrow, headline, intro, buttons and promises", async ({
+  test("the footer carries the shop's promises on every page", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const path of ["/", "/aftercare"]) {
+      await open(page, path);
+      const promises = page
+        .locator(".site-footer")
+        .getByRole("list", { name: "Our promises" })
+        .getByRole("listitem");
+      await expect(promises).toHaveCount(3);
+    }
+  });
+
+  test("the homepage hero shows the editable eyebrow, headline, intro and buttons", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -111,10 +125,6 @@ test.describe("shop info", () => {
     await expect(
       hero.getByRole("link", { name: "See our work" }),
     ).toHaveAttribute("href", "/portfolio");
-    const promises = page
-      .getByRole("list", { name: "Our promises" })
-      .getByRole("listitem");
-    await expect(promises).toHaveCount(3);
     // The heading fits the page at every width (no sideways scroll).
     for (const width of [375, 1440]) {
       await page.setViewportSize({ width, height: 900 });

@@ -204,8 +204,6 @@ export const getHero = cache(async (page: HeroPage): Promise<HeroContent> => {
 });
 
 export type HomeContent = {
-  /** The strip of short lines under the filmstrip. */
-  promises: readonly string[];
   /** The artists section; empty fields are hidden or fall back. */
   artists: {
     eyebrow: string;
@@ -230,7 +228,6 @@ export type HomeContent = {
 export const getHome = cache(async (): Promise<HomeContent> => {
   const entry = await reader.singletons.pageHome.read();
   return {
-    promises: (entry?.promises ?? []).map((p) => p.trim()).filter(Boolean),
     artists: {
       eyebrow: entry?.artists.eyebrow.trim() ?? "",
       heading: entry?.artists.heading.trim() ?? "",
@@ -349,6 +346,8 @@ export const getArtistsPage = cache(async (): Promise<ArtistsPageContent> => {
 
 export type Site = {
   description: string;
+  /** The short lines in the footer's strip. */
+  promises: readonly string[];
   phone: string;
   email: string;
   street: string;
@@ -364,19 +363,22 @@ export type Site = {
 };
 
 /**
- * Shop details, gathered from the four entries under Shop in Keystatic
- * (Contact & location, Hours & booking, Social links, Search & sharing).
+ * Shop details, gathered from the entries under Shop in Keystatic
+ * (Contact & location, Hours & booking, Social links, Promises, Search &
+ * sharing).
  * Every field may be empty.
  */
 export const getSite = cache(async (): Promise<Site> => {
-  const [contact, booking, socials, search] = await Promise.all([
+  const [contact, booking, socials, promises, search] = await Promise.all([
     reader.singletons.shopContact.read(),
     reader.singletons.shopHours.read(),
     reader.singletons.shopSocials.read(),
+    reader.singletons.shopPromises.read(),
     reader.singletons.shopSearch.read(),
   ]);
   return {
     description: search?.description ?? "",
+    promises: (promises?.promises ?? []).map((p) => p.trim()).filter(Boolean),
     phone: contact?.phone ?? "",
     email: contact?.email ?? "",
     street: contact?.street ?? "",

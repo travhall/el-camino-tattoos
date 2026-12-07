@@ -2,9 +2,9 @@
 /* 16px @ 320px, ratio 1.25 -> 17px @ 1240px, ratio 1.333 */
 @theme static {
   --text-*: initial;
-  --text-xs: clamp(0.7901rem, 0.7729rem + 0.0859vw, 0.8395rem);
+  --text-xs: clamp(0.8395rem, 0.8873rem + -0.0617vw, 0.875rem);
   --text-xs--line-height: 1.5;
-  --text-sm: clamp(0.8889rem, 0.8696rem + 0.0966vw, 0.9444rem);
+  --text-sm: clamp(0.9375rem, 0.9351rem + 0.0121vw, 0.9444rem);
   --text-sm--line-height: 1.5;
   --text-base: clamp(1rem, 0.9783rem + 0.1087vw, 1.0625rem);
   --text-base--line-height: 1.55;

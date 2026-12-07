@@ -61,7 +61,7 @@
  * component can be recolored without changing a role. Each one points at a
  * role by default; point it at a ramp step to break away (the primary button's
  * hover does). Recolor the button here, not by changing a role.
- *   button-primary-* ..... bg, fg (label), hover (gold), hover-on-ground
+ *   button-primary-* ..... bg, fg (label), hover (gold)
  *                          (cream, on oxblood), border (3:1 edge)
  *   button-secondary-* ... border, fg, hover
  *   link-* ............... text, hover: pale navy plus bold weight, no
@@ -140,10 +140,8 @@
   --button-primary-fg: var(--background);
   /* Hover fills gold (2026-12-06), like every other hover that turns gold
      (nav, outline and ghost labels, icons, card frames); the dark label
-     stays. On the oxblood panel it stays cream (hover-on-ground): gold on
-     oxblood reads as the local university's maroon and gold. */
+     stays. */
   --button-primary-hover: var(--accent);
-  --button-primary-hover-on-ground: #d9d2ca;
   --button-primary-border: var(--foreground);
   --button-secondary-border: var(--outline);
   --button-secondary-fg: var(--foreground);
@@ -175,8 +173,8 @@
 
   /* Oxblood: the one secondary ground (2026-12-06). A deep, saturated
      section fill a touch above the page's lightness, always with grain
-     (.grain), at most one area per page: the Artists page's main closing
-     panel and the Aftercare "When to get help" note. Foreground and muted text on
+     (.grain), at most one area per page: today only the Aftercare "When to
+     get help" note. No button sits on it. Foreground and muted text on
      top. Decoration only: it is not the error red, so keep it off the form.
      accent-ground-line is the hairline between cells on it. */
   --accent-ground: #330405;

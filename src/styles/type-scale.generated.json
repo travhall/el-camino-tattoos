@@ -9,7 +9,11 @@
     "minRatio": 1.25,
     "maxRatio": 1.333,
     "smallRatio": 1.125,
-    "floorPx": 12
+    "floorPx": 12,
+    "phoneSmall": {
+      "xs": 14,
+      "sm": 15
+    }
   },
   "steps": [
     {
@@ -17,7 +21,7 @@
       "step": -2,
       "lineHeight": 1.5,
       "tracking": null,
-      "minPx": 12.642,
+      "minPx": 14,
       "maxPx": 13.4321
     },
     {
@@ -25,7 +29,7 @@
       "step": -1,
       "lineHeight": 1.5,
       "tracking": null,
-      "minPx": 14.2222,
+      "minPx": 15,
       "maxPx": 15.1111
     },
     {

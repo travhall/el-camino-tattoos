@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ArtistsTeaser } from "@/components/artists-teaser";
 import { Filmstrip } from "@/components/filmstrip";
 import { Hero } from "@/components/hero";
-import { ShopPromises } from "@/components/shop-promises";
 import { WhatToExpect } from "@/components/what-to-expect";
 import {
   getArtists,
@@ -33,7 +32,6 @@ export default async function Home() {
       <Filmstrip pieces={filmstrip} artists={artists} />
       <ArtistsTeaser artists={artists} content={home.artists} />
       <WhatToExpect steps={home.steps} />
-      <ShopPromises promises={home.promises} />
     </div>
   );
 }

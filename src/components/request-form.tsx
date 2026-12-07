@@ -28,8 +28,14 @@ import { RadioTabs } from "@/components/ui/radio-tabs";
  * - One "Add photos" picker for up to three, with thumbnails, that shrinks
  *   each photo to 2000px before sending (phone photos alone used to blow
  *   the 7MB limit). Without scripts the three plain file inputs show.
- * - A draft (typed fields and choices) is kept in this browser until it's
- *   sent.
+ * - A draft (the description and the details, never name, email or phone:
+ *   browsers autofill those) is kept for this tab only (sessionStorage), so
+ *   a reload, a failed send or Back doesn't lose it, and a later visit never
+ *   brings back old choices. When a draft comes back, a note says so and
+ *   offers "Start over", and the details panel opens if it holds any of it.
+ * - Nothing is sent that the visitor can't see: the details summary lists
+ *   what's filled in (with "Clear details" in the panel to undo it, since a
+ *   radio can't be unticked), and a question drops the tattoo-only fields.
  */
 
 type Artist = { slug: string; name: string };
@@ -48,23 +54,35 @@ const MAX_UPLOAD_BYTES = 7 * 1024 * 1024;
 const MAX_PHOTOS = 3;
 const MAX_EDGE = 2000;
 const DRAFT_KEY = "contact-request-draft";
-// Fields worth keeping if the visitor leaves or the send fails: typed ones
-// and the artist (by value), and the radio choices (by checking one).
-const draftFields = [
-  "message",
-  "placement",
-  "budget",
-  "artist",
-  "name",
-  "email",
-  "phone",
-] as const;
+// Fields worth keeping if the page reloads or the send fails: typed ones and
+// the artist (by value), the radio choices (by checking one) and the box.
+// Not name, email or phone: browsers autofill those, and a draft shouldn't
+// hold someone's contact details.
+const draftFields = ["message", "placement", "budget", "artist"] as const;
 const draftChoices = [
   "topic",
   "color",
   "size",
   "availability",
   "contact-method",
+] as const;
+const draftChecks = ["cover-up"] as const;
+// Everything in "Add details", in the order its summary lists them.
+const detailNames = [
+  "size",
+  "placement",
+  "color",
+  "cover-up",
+  "artist",
+  "budget",
+  "availability",
+] as const;
+// Sent only with a new tattoo; a question drops them (they're hidden then).
+const tattooOnlyNames = [
+  ...detailNames,
+  "reference-1",
+  "reference-2",
+  "reference-3",
 ] as const;
 
 const messages: Record<string, { missing: string; invalid?: string }> = {
@@ -180,19 +198,44 @@ export function RequestForm({
   const [preparing, setPreparing] = useState(false);
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [errors, setErrors] = useState<Errors>({});
+  // A draft came back: say so, with "Start over".
+  const [restored, setRestored] = useState(false);
+  // What "Add details" holds, for its summary line ("Small · Color").
+  const [detailsSummary, setDetailsSummary] = useState("");
+  // A one-off announcement ("Details cleared.") for the live region.
+  const [notice, setNotice] = useState("");
+  const more = useRef<HTMLDetailsElement>(null);
 
   // Once scripts run: take over validation from the browser and bring back
-  // a saved draft (only into fields that are still empty).
+  // this tab's draft (only into fields that are still empty).
   useEffect(() => {
     const element = form.current;
     if (!element) return;
     element.noValidate = true;
+    // The artist sits in the details panel unless ?artist= put it outside.
+    const inPanel = (name: string) =>
+      name !== "artist" ||
+      Boolean(more.current?.contains(element.elements.namedItem(name) as Node));
+    let brought = false;
+    let details = false;
+    const mark = (name: string) => {
+      brought = true;
+      if ((detailNames as readonly string[]).includes(name) && inPanel(name)) {
+        details = true;
+      }
+    };
     try {
-      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "{}");
+      const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "{}");
       for (const name of draftFields) {
         const control = element.elements.namedItem(name);
-        if (isControl(control) && typeof saved[name] === "string") {
-          control.value ||= saved[name];
+        if (
+          isControl(control) &&
+          typeof saved[name] === "string" &&
+          saved[name] &&
+          !control.value
+        ) {
+          control.value = saved[name];
+          if (control.value) mark(name);
         }
       }
       for (const name of draftChoices) {
@@ -200,11 +243,30 @@ export function RequestForm({
         const radio = element.querySelector<HTMLInputElement>(
           `input[name="${name}"][value="${CSS.escape(saved[name])}"]`,
         );
-        if (radio) radio.checked = true;
+        if (radio && !radio.checked) {
+          radio.checked = true;
+          mark(name);
+        }
       }
-      syncPhoneRule();
+      for (const name of draftChecks) {
+        const box = element.elements.namedItem(name);
+        if (box instanceof HTMLInputElement && saved[name] && !box.checked) {
+          box.checked = true;
+          mark(name);
+        }
+      }
     } catch {
       // No storage (private window, blocked): start empty.
+    }
+    syncPhoneRule();
+    summarizeDetails();
+    if (details && more.current) more.current.open = true;
+    if (brought) setRestored(true);
+    // Drafts used to live in localStorage, kept across visits: drop any left.
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // Nothing to clear.
     }
   }, []);
 
@@ -234,11 +296,11 @@ export function RequestForm({
     if (!element) return;
     try {
       const data = new FormData(element);
-      localStorage.setItem(
+      sessionStorage.setItem(
         DRAFT_KEY,
         JSON.stringify(
           Object.fromEntries(
-            [...draftFields, ...draftChoices].map((name) => [
+            [...draftFields, ...draftChoices, ...draftChecks].map((name) => [
               name,
               data.get(name) ?? "",
             ]),
@@ -248,6 +310,72 @@ export function RequestForm({
     } catch {
       // Storage full or blocked: the draft is a convenience, skip it.
     }
+  }
+
+  function clearDraft() {
+    try {
+      sessionStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // Nothing to clear.
+    }
+  }
+
+  /** The filled-in details, in panel order, for the summary line. */
+  function summarizeDetails() {
+    const element = form.current;
+    const body = more.current;
+    if (!element || !body) return;
+    const data = new FormData(element);
+    const values = detailNames.flatMap((name) => {
+      // Only what's in the panel (the artist may sit outside it).
+      const control = element.elements.namedItem(name);
+      const node = control instanceof RadioNodeList ? control[0] : control;
+      if (!(node instanceof Node) || !body.contains(node)) return [];
+      const value = String(data.get(name) ?? "").trim();
+      if (!value) return [];
+      return name === "cover-up" ? ["Cover-up"] : [value];
+    });
+    setDetailsSummary(values.join(" · "));
+  }
+
+  /** Empties the details panel. A radio can't be unticked, so this is how a
+   * choice is taken back. */
+  function clearDetails() {
+    const body = more.current;
+    // aria-disabled doesn't block clicks: ignore them while there's nothing.
+    if (!body || !detailsSummary) return;
+    body
+      .querySelectorAll<HTMLInputElement>(
+        "input[type=radio], input[type=checkbox]",
+      )
+      .forEach((input) => (input.checked = false));
+    body
+      .querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+        "input[type=text], select",
+      )
+      .forEach((control) => (control.value = ""));
+    saveDraft();
+    summarizeDetails();
+    setNotice("Details cleared.");
+  }
+
+  /** Back to a blank form: the draft, the photos and any errors go. */
+  function startOver() {
+    const element = form.current;
+    if (!element) return;
+    element.reset();
+    clearDraft();
+    photosRef.current.forEach((photo) => URL.revokeObjectURL(photo.url));
+    setPhotos([]);
+    setErrors({});
+    setStatus({ state: "idle" });
+    setRestored(false);
+    if (more.current) more.current.open = false;
+    syncPhoneRule();
+    summarizeDetails();
+    setNotice("Started over with a blank form.");
+    // The note (and its button) is gone: put focus where typing starts.
+    element.querySelector<HTMLTextAreaElement>('[name="message"]')?.focus();
   }
 
   // A text reply needs a number: the phone is required only then.
@@ -266,6 +394,8 @@ export function RequestForm({
   function onInput(event: React.FormEvent<HTMLFormElement>) {
     saveDraft();
     syncPhoneRule();
+    summarizeDetails();
+    setNotice("");
     const control = event.target;
     if (!isControl(control)) return;
     // Re-check fields that already show an error, so a message goes as soon
@@ -328,6 +458,10 @@ export function RequestForm({
     setErrors({});
 
     const body = new FormData(element);
+    // A question hides the tattoo fields; don't send what can't be seen.
+    if (body.get("topic") === "A question") {
+      for (const name of tattooOnlyNames) body.delete(name);
+    }
     let uploadBytes = 0;
     for (const [, value] of body) {
       if (value instanceof File) uploadBytes += value.size;
@@ -344,11 +478,7 @@ export function RequestForm({
     try {
       const response = await fetch("/__forms.html", { method: "POST", body });
       if (!response.ok) throw new Error(`Form post failed: ${response.status}`);
-      try {
-        localStorage.removeItem(DRAFT_KEY);
-      } catch {
-        // Nothing to clear.
-      }
+      clearDraft();
       router.push("/contact/thanks");
     } catch {
       setStatus({
@@ -364,7 +494,7 @@ export function RequestForm({
       ? "Sending your request…"
       : status.state === "invalid"
         ? `${status.count} ${status.count === 1 ? "field needs" : "fields need"} attention.`
-        : "";
+        : notice;
 
   const artistField = (
     <Field
@@ -402,6 +532,15 @@ export function RequestForm({
           Leave this empty: <input name="bot-field" tabIndex={-1} />
         </label>
       </p>
+
+      {restored && (
+        <div className="form-note">
+          <p>We kept your answers from earlier in this visit.</p>
+          <Button variant="secondary" onClick={startOver}>
+            Start over
+          </Button>
+        </div>
+      )}
 
       <RadioTabs
         name="topic"
@@ -513,15 +652,24 @@ export function RequestForm({
           <div className="request-form__tattoo-only">{artistField}</div>
         )}
 
-        <details className="request-form__more request-form__tattoo-only">
+        <details
+          ref={more}
+          className="request-form__more request-form__tattoo-only"
+        >
           <summary className="request-form__more-summary">
             <span className="request-form__more-title">
               <span className="request-form__more-label">
                 Add details (optional)
               </span>
+              {/* What's filled in, so nothing is sent unseen while the panel
+                  is closed; the list of fields until then. */}
               <span className="small muted">
-                Size, placement, color{defaultArtist ? "" : ", artist"}, budget,
-                timing
+                {detailsSummary || (
+                  <>
+                    Size, placement, color{defaultArtist ? "" : ", artist"},
+                    budget, timing
+                  </>
+                )}
               </span>
             </span>
             <Icon name="plus" className="request-form__more-icon" />
@@ -568,6 +716,18 @@ export function RequestForm({
               <legend className="field__label">When works for you?</legend>
               <ChoiceChips name="availability" options={timings} />
             </fieldset>
+            {enhanced && (
+              <Button
+                variant="secondary"
+                className="request-form__clear"
+                // Unavailable until something's chosen. aria-disabled, not
+                // disabled, so focus stays here after clearing.
+                aria-disabled={!detailsSummary || undefined}
+                onClick={clearDetails}
+              >
+                Clear details
+              </Button>
+            )}
           </div>
         </details>
       </div>

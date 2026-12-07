@@ -5,6 +5,9 @@
 //   - positive type steps: minRatio at minViewport -> maxRatio at maxViewport
 //   - negative type steps: a fixed gentle ratio, so small text never shrinks
 //     as the viewport grows (a growing ratio would push `xs` below ~11px).
+//     On phones they start larger than that ratio gives (`phoneSmall`), so
+//     the footer, meta and eyebrow text read comfortably on a small screen:
+//     `xs` and `sm` are bigger on phones than on desktop, on purpose.
 //   - space steps: multiples of the base size, so space and type scale together.
 //
 // Edit the config below, then run `pnpm type-scale`.
@@ -23,6 +26,10 @@ const config = {
   maxRatio: 1.333, // perfect fourth on wide screens
   smallRatio: 1.125, // steps below base, both ends
   floorPx: 12, // 0.75rem: no type step is ever smaller than this
+  // Phone sizes (px at minViewport) for the steps below base, in place of
+  // minBase * smallRatio ** step (2026-12-07, owner's request). They ease
+  // down to the desktop size as the viewport widens.
+  phoneSmall: { xs: 14, sm: 15 },
 };
 
 // name -> Tailwind utility (`text-<name>`), step -> distance from base.
@@ -62,18 +69,24 @@ const rem = (px) => `${round(px / 16)}rem`;
 function fluid(minPx, maxPx) {
   const slope = (maxPx - minPx) / (config.maxViewport - config.minViewport);
   const intercept = minPx - slope * config.minViewport;
-  return `clamp(${rem(minPx)}, ${rem(intercept)} + ${round(slope * 100)}vw, ${rem(maxPx)})`;
+  // clamp()'s bounds must be low then high, so a size that shrinks as the
+  // viewport grows (the phone-sized small steps) swaps them.
+  const [low, high] = minPx <= maxPx ? [minPx, maxPx] : [maxPx, minPx];
+  return `clamp(${rem(low)}, ${rem(intercept)} + ${round(slope * 100)}vw, ${rem(high)})`;
 }
 
-function sizeAt(step) {
+function sizeAt({ name, step }) {
   const minRatio = step < 0 ? config.smallRatio : config.minRatio;
   const maxRatio = step < 0 ? config.smallRatio : config.maxRatio;
-  const minPx = Math.max(config.floorPx, config.minBase * minRatio ** step);
+  const minPx = Math.max(
+    config.floorPx,
+    config.phoneSmall[name] ?? config.minBase * minRatio ** step,
+  );
   const maxPx = Math.max(config.floorPx, config.maxBase * maxRatio ** step);
   return { minPx, maxPx, value: fluid(minPx, maxPx) };
 }
 
-const rows = steps.map((s) => ({ ...s, ...sizeAt(s.step) }));
+const rows = steps.map((s) => ({ ...s, ...sizeAt(s) }));
 
 const spaceRows = space.map((s) => {
   const minPx = config.minSpaceBase * s.multiplier;

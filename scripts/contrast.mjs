@@ -66,12 +66,6 @@ export const PAIRS = [
     4.5,
     "primary button label, hovered",
   ],
-  [
-    "button-primary-fg",
-    "button-primary-hover-on-ground",
-    4.5,
-    "primary button label, hovered on oxblood",
-  ],
   ["button-primary-border", "background", 3, "primary button edge"],
   ["button-primary-border", "surface", 3, "primary button edge on surface"],
   [

@@ -946,6 +946,142 @@ test.describe("contact page", () => {
   });
 });
 
+test.describe("contact form draft", () => {
+  const details = (page: Page) => page.locator(".request-form__more-summary");
+  const checked = (page: Page) =>
+    page.locator(".request-form__more input:checked");
+
+  test("a new visit starts blank, even with an old saved draft", async ({
+    page,
+  }) => {
+    // Drafts used to live in localStorage across visits.
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        "contact-request-draft",
+        JSON.stringify({ size: "Small", color: "Black and gray", name: "Old" }),
+      );
+    });
+    await open(page, "/contact");
+    await expect(page.getByLabel("Describe the tattoo")).toHaveValue("");
+    await expect(page.getByLabel("Name", { exact: true })).toHaveValue("");
+    await expect(checked(page)).toHaveCount(0);
+    await expect(page.locator(".form-note")).toHaveCount(0);
+    await expect(details(page)).toContainText("Size, placement, color");
+    expect(
+      await page.evaluate(() => localStorage.getItem("contact-request-draft")),
+    ).toBeNull();
+  });
+
+  test("a reload keeps this tab's answers, says so, and can start over", async ({
+    page,
+  }) => {
+    await open(page, "/contact");
+    await page.getByLabel("Describe the tattoo").fill("A swallow");
+    await page.getByLabel("Name", { exact: true }).fill("Test Person");
+    await details(page).click();
+    await page.getByText("Small", { exact: true }).click();
+    await page.reload();
+    await page.locator(hydrated).waitFor({ state: "attached" });
+
+    await expect(page.getByLabel("Describe the tattoo")).toHaveValue(
+      "A swallow",
+    );
+    // Contact details are left to the browser's autofill, never the draft.
+    await expect(page.getByLabel("Name", { exact: true })).toHaveValue("");
+    await expect(page.locator(".form-note")).toContainText(
+      "We kept your answers",
+    );
+    // Restored details are shown, not left in a closed panel.
+    await expect(page.locator(".request-form__more")).toHaveAttribute("open");
+    await expect(page.getByRole("radio", { name: "Small" })).toBeChecked();
+    await expect(details(page)).toContainText("Small");
+
+    await page.getByRole("button", { name: "Start over" }).click();
+    const message = page.getByLabel("Describe the tattoo");
+    await expect(message).toHaveValue("");
+    await expect(message).toBeFocused();
+    await expect(page.locator(".form-note")).toHaveCount(0);
+    await expect(checked(page)).toHaveCount(0);
+    expect(
+      await page.evaluate(() =>
+        sessionStorage.getItem("contact-request-draft"),
+      ),
+    ).toBeNull();
+  });
+
+  test("another tab doesn't get this tab's draft", async ({
+    page,
+    context,
+  }) => {
+    await open(page, "/contact");
+    await page.getByLabel("Describe the tattoo").fill("A swallow");
+    const other = await context.newPage();
+    await open(other, "/contact");
+    await expect(other.getByLabel("Describe the tattoo")).toHaveValue("");
+    await expect(other.locator(".form-note")).toHaveCount(0);
+  });
+
+  test("the summary lists the details, and Clear details empties them", async ({
+    page,
+  }) => {
+    await open(page, "/contact");
+    await details(page).click();
+    const clear = page.getByRole("button", { name: "Clear details" });
+    // Nothing to clear yet: shown, but unavailable.
+    await expect(clear).toHaveAttribute("aria-disabled", "true");
+    await page.getByText("Medium", { exact: true }).click();
+    await expect(clear).not.toHaveAttribute("aria-disabled");
+    await page.getByLabel("Placement").fill("Inner arm");
+    await page.locator(".choice-chip", { hasText: /^Color$/ }).click();
+    await page.getByLabel(/covers up or reworks/).check();
+    await expect(details(page)).toContainText(
+      "Medium · Inner arm · Color · Cover-up",
+    );
+
+    await clear.click();
+    await expect(checked(page)).toHaveCount(0);
+    // Unavailable again, and focus stays on it (not dropped to the page).
+    await expect(clear).toHaveAttribute("aria-disabled", "true");
+    await expect(clear).toBeFocused();
+    await expect(page.getByLabel("Placement")).toHaveValue("");
+    await expect(details(page)).toContainText("Size, placement, color");
+    await expect(
+      page.getByRole("status").filter({ hasText: "Details cleared." }),
+    ).toHaveText("Details cleared.");
+  });
+
+  test("a question doesn't send the hidden tattoo details", async ({
+    page,
+  }) => {
+    let posted = "";
+    await page.route("**/__forms.html", async (route) => {
+      if (route.request().method() !== "POST") return route.continue();
+      posted = route.request().postDataBuffer()?.toString("latin1") ?? "";
+      await route.fulfill({ status: 200, body: "" });
+    });
+
+    await open(page, "/contact");
+    await details(page).click();
+    await page.getByText("Large", { exact: true }).click();
+    await page.getByLabel("Budget").fill("$500");
+    await page.getByText("A question", { exact: true }).click();
+    await page
+      .getByLabel("What would you like to know?")
+      .fill("Do you do walk-ins?");
+    await page.getByLabel("Name", { exact: true }).fill("Test Person");
+    await page.getByRole("textbox", { name: "Email" }).fill("test@example.com");
+    await page.getByRole("button", { name: "Send request" }).click();
+    await expect(page).toHaveURL(/\/contact\/thanks$/);
+
+    expect(posted).toContain('name="topic"');
+    expect(posted).toContain("A question");
+    for (const name of ["size", "budget", "color", "availability", "artist"]) {
+      expect(posted).not.toContain(`name="${name}"`);
+    }
+    expect(posted).not.toContain('name="reference-1"');
+  });
+});
+
 test.describe("entrances", () => {
   test("the home artists section holds until scrolled to, then plays once", async ({
     page,

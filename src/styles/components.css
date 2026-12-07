@@ -391,21 +391,28 @@
     @apply mx-(--page-gutter) mt-auto overflow-clip rounded-feature bg-surface-sunken;
   }
 
+  /* The shop's promises (ShopPromises), a quiet line between the wordmark
+     and the copyright. The footer is on every page, so the promises are too. */
+  .site-footer .site-footer__promises {
+    @apply w-full px-fluid-sm py-fluid-sm md:px-fluid-md;
+  }
+
   /* A size container, so the wordmark can be sized to the band's width. */
   .site-footer__inner {
     @apply flex flex-col items-center;
     container-type: inline-size;
   }
 
-  /* Phones: one centred column, status first, then the links stacked, then
-     the address (the order differs from the source, which is the desktop
+  /* Phones: one centred column, status first, then the links in a centred
+     wrapping row (three and three), then the address stacked over the phone
+     number (the order differs from the source, which is the desktop
      order). From md: contact | status | nav in three columns. */
   .site-footer__top {
-    @apply grid w-full justify-items-center gap-fluid-sm px-fluid-sm pt-fluid-lg pb-fluid-sm text-center md:grid-cols-3 md:items-start md:justify-items-stretch md:gap-fluid-md md:px-fluid-md md:py-fluid-lg md:text-left;
+    @apply grid w-full justify-items-center gap-fluid-sm px-fluid-sm pt-fluid-lg pb-fluid-sm text-center md:grid-cols-3 md:items-start md:justify-items-stretch md:gap-fluid-md md:px-0 md:pt-fluid-sm md:pb-0 md:text-left;
   }
 
   .site-footer__contact {
-    @apply order-3 grid content-start justify-items-center gap-fluid-2xs text-xs font-medium text-muted md:order-1 md:justify-items-start md:p-fluid-lg;
+    @apply order-3 flex flex-col items-center gap-y-fluid-2xs text-xs font-medium text-muted md:order-1 md:flex-row md:flex-wrap md:content-start md:items-start md:justify-start md:gap-x-fluid-md md:p-fluid-lg;
   }
 
   .site-footer__status {
@@ -413,18 +420,21 @@
   }
 
   .site-footer__nav {
-    @apply order-2 flex flex-col items-center md:order-3 md:flex-row md:flex-wrap md:justify-end md:gap-x-fluid-sm md:p-fluid-lg;
+    @apply order-2 flex max-w-56 flex-wrap justify-center gap-x-fluid-md md:order-3 md:max-w-none md:justify-end md:gap-x-fluid-sm md:p-fluid-lg;
   }
 
   /* Footer links are standalone targets: 44px tall. */
-  /* The phone number underlines on hover; the nav's links roll over
-     (.nav-roll) like the header's. */
+  /* The footer's links, the phone number included, roll over (.nav-roll)
+     like the header's. */
   .site-footer__link {
     @apply inline-flex min-h-11 items-center text-xs text-foreground underline-offset-4;
   }
 
+  /* The phone number is a link like the nav's (same colour, roll-over),
+     its text held to the top of its 44px target so it lines up with the
+     address's first line. */
   .site-footer__contact .site-footer__link {
-    @apply text-muted hover:underline;
+    @apply items-start;
   }
 
   /* Oversized wordmark filling the band's width (280px in a 1440px band in
@@ -441,7 +451,7 @@
   }
 
   .site-footer__copyright {
-    @apply p-fluid-sm text-xs font-medium text-subtle;
+    @apply pb-fluid-sm text-xs font-medium text-subtle;
   }
 
   /* Scroll reveal, reusable: as the block scrolls in, its content is held
@@ -546,18 +556,11 @@
   }
 
   /* The primary's edge follows its gold hover fill, so no cream rim shows
-     around it. On the oxblood panel the hover stays cream (see roles.css). */
+     around it. */
   .button:not(.button--secondary, .button--ghost, .button--link):not(
       :disabled
     ):not([aria-disabled="true"]):hover {
     @apply border-button-primary-hover;
-  }
-
-  .closing-panel:not(.closing-panel--quiet)
-    .button:not(.button--secondary, .button--ghost, .button--link):not(
-      :disabled
-    ):not([aria-disabled="true"]):hover {
-    @apply border-button-primary-hover-on-ground bg-button-primary-hover-on-ground;
   }
 
   .button--secondary {
@@ -997,19 +1000,15 @@
   }
 
   /* Panels at the foot of a page (the Artists page: help choosing, guest
-     artists). Stacked on phones, side by side from lg. The quiet one has an
-     outline instead of a fill, so the client panel leads. */
+     artists). Stacked on phones, side by side from lg. Both sit on the
+     surface like every other card; the buttons say which is which. */
   .closing-panels {
     @apply grid gap-fluid-sm lg:grid-cols-2;
   }
 
+  /* relative + overflow: a panel's star sits cropped in a corner. */
   .closing-panel {
-    @apply flex flex-col gap-fluid-sm rounded-panel border border-accent-ground-line bg-accent-ground p-fluid-lg;
-  }
-
-  /* relative + overflow: the quiet panel's star sits cropped in a corner. */
-  .closing-panel--quiet {
-    @apply relative overflow-hidden border border-line bg-surface;
+    @apply relative flex flex-col gap-fluid-sm overflow-hidden rounded-panel border border-line bg-surface p-fluid-lg;
 
     & > :not(.closing-panel__star) {
       @apply relative;
@@ -1023,7 +1022,7 @@
   /* Overlapping round portraits, each ringed in the panel's fill so the
      overlap reads as separate faces. */
   .closing-panel__face {
-    @apply relative -ml-3 size-14 overflow-hidden rounded-full bg-surface-raised ring-4 ring-accent-ground first:ml-0;
+    @apply relative -ml-3 size-14 overflow-hidden rounded-full bg-surface-raised ring-4 ring-surface first:ml-0;
   }
 
   .closing-panel__star {
@@ -1260,6 +1259,13 @@
     @apply rounded-control border border-error bg-error-soft px-3 py-2;
   }
 
+  /* A neutral note at the top of a form, with one action beside it
+     (RequestForm: "We kept your answers… Start over"). Quiet, not an alert:
+     nothing is wrong. */
+  .form-note {
+    @apply flex flex-wrap items-center justify-between gap-x-fluid-sm gap-y-2 rounded-control border border-line bg-surface py-2 pr-2 pl-3;
+  }
+
   /* Radios drawn as chips (RequestForm). The radio itself is visually
      hidden but still focusable; the label is the 44px target. A chip is a
      pill with a radio dot, so it never reads as a button. Chips are navy,
@@ -1421,6 +1427,11 @@
 
   .request-form__more-body {
     @apply grid gap-fluid-md border-t border-line p-fluid-sm sm:p-fluid-md;
+  }
+
+  /* "Clear details": last in the panel, at the start, never full width. */
+  .request-form__clear {
+    @apply justify-self-start;
   }
 
   /* What happens next, then Send. The steps are the reassurance at the
@@ -1676,11 +1687,11 @@
     @apply size-1/4 max-w-16 min-w-8;
   }
 
-  /* The shop's short promises, in a ruled strip under the hero. */
   /* Home promises: a quiet row in the eyebrow style (small tracked caps,
      muted), centred, the gold stars between the lines. A breather between
      the filmstrip and the artists rather than a heading of its own. On
-     phones the lines stack, centred, and the stars drop out. */
+     phones the lines stack, centred, and the stars drop out. In the site
+     footer, on every page. */
   .shop-promises {
     @apply flex flex-col items-center gap-y-fluid-2xs py-fluid-md text-center text-sm font-medium tracking-wide text-muted uppercase md:flex-row md:flex-wrap md:justify-center md:gap-x-fluid-sm;
   }
@@ -1832,7 +1843,7 @@
 
   /* Aftercare (AftercareSteps): numbered steps, the number on a gold brush
      beside each, then the "When to get help" note on the oxblood ground
-     (with .grain). No gold on oxblood: the pairing reads as the local
+     (with .grain), its text beside the shop's contact details from md. No gold on oxblood: the pairing reads as the local
      university's maroon and gold. */
   .aftercare-steps {
     @apply grid list-none gap-fluid-md md:grid-cols-2;
@@ -1852,12 +1863,42 @@
     @apply grid gap-fluid-2xs;
   }
 
+  /* The note's text is one column; from md the shop's contact details sit
+     beside it behind a hairline, so the width does a job (the next step
+     when something looks wrong): call, write, or check the FAQ. Stacked
+     under the text on phones. */
   .aftercare-help {
-    @apply grid gap-fluid-2xs rounded-panel border border-accent-ground-line bg-accent-ground p-fluid-md;
+    @apply grid gap-fluid-md rounded-panel border border-accent-ground-line bg-accent-ground p-fluid-md md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-x-fluid-lg;
+  }
+
+  .aftercare-help__text {
+    @apply grid content-start gap-fluid-2xs;
   }
 
   .aftercare-help__heading {
     @apply text-foreground;
+  }
+
+  .aftercare-help__contact {
+    @apply grid content-start gap-fluid-2xs border-t border-accent-ground-line pt-fluid-md md:border-t-0 md:border-l md:pt-0 md:pl-fluid-lg;
+  }
+
+  .aftercare-help__label {
+    @apply text-sm font-medium tracking-wide text-muted uppercase;
+  }
+
+  .aftercare-help__phone {
+    @apply font-display text-2xl;
+  }
+
+  /* Plain foreground links (underlined), not .link: navy on oxblood fails
+     contrast. 44px targets. */
+  .aftercare-help__link {
+    @apply inline-flex min-h-11 items-center text-foreground underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+
+  .aftercare-help__address {
+    @apply text-muted;
   }
 
   .artists-teaser {
@@ -2103,7 +2144,12 @@
         100% 0;
     }
 
-    & .shop-promises__star {
+    & .shop-promises__star,
+    & .site-footer__contact,
+    & .site-footer__status,
+    & .site-footer__nav,
+    & .site-footer__wordmark,
+    & .site-footer__copyright {
       @apply opacity-0;
     }
 
@@ -2213,6 +2259,42 @@
   .reveal-on-view[data-reveal="play"] .shop-promises__star {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)
       calc(var(--reveal-base, 0ms) + var(--i, 0) * 160ms) backwards;
+  }
+
+  /* The site footer, top to bottom: address and phone, status, links, the
+     wordmark (up to its own faint opacity), then the promises (their lines
+     as above, started after the wordmark) and the copyright last. */
+  .reveal-on-view[data-reveal="play"] {
+    & .site-footer__contact,
+    & .site-footer__status,
+    & .site-footer__nav,
+    & .site-footer__wordmark,
+    & .site-footer__copyright {
+      animation: enter-fade-up var(--duration-entrance) var(--ease-out)
+        var(--reveal-base, 0ms) backwards;
+    }
+
+    & .site-footer__status {
+      animation-delay: calc(var(--reveal-base, 0ms) + 80ms);
+    }
+
+    & .site-footer__nav {
+      animation-delay: calc(var(--reveal-base, 0ms) + 160ms);
+    }
+
+    & .site-footer__wordmark {
+      animation-delay: calc(var(--reveal-base, 0ms) + 240ms);
+    }
+
+    & .site-footer__promises :is(.shop-promises__line, .shop-promises__star) {
+      animation-delay: calc(
+        var(--reveal-base, 0ms) + 400ms + var(--i, 0) * 160ms
+      );
+    }
+
+    & .site-footer__copyright {
+      animation-delay: calc(var(--reveal-base, 0ms) + 900ms);
+    }
   }
 
   /* The What to expect button follows the last step's text. */

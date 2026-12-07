@@ -17,6 +17,13 @@ type RevealOnViewProps<T extends ElementType> = {
    * follows the load entrances above it (the hero) instead of racing them.
    */
   loadDelay?: number;
+  /**
+   * A selector for the descendant that decides when to play, instead of the
+   * block itself. For a block whose parts are uncovered one after another
+   * (the site footer, revealed from the bottom up): play once its last part
+   * is on screen, so nothing animates while still covered.
+   */
+  observe?: string;
 } & ComponentPropsWithoutRef<T>;
 
 /**
@@ -35,6 +42,7 @@ type RevealOnViewProps<T extends ElementType> = {
 export function RevealOnView<T extends ElementType = "div">({
   as,
   loadDelay = 0,
+  observe,
   className,
   style,
   ...props
@@ -45,6 +53,7 @@ export function RevealOnView<T extends ElementType = "div">({
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+    const target = (observe && element.querySelector(observe)) || element;
     // A slow first load already showed everything (the layout's fallback
     // took the hidden state off): leave it shown rather than hide it to play.
     if (markScriptsReady()) {
@@ -64,7 +73,7 @@ export function RevealOnView<T extends ElementType = "div">({
       play(0);
       return;
     }
-    const { top, bottom } = element.getBoundingClientRect();
+    const { top, bottom } = target.getBoundingClientRect();
     if (top < window.innerHeight && bottom > 0) {
       play(loadDelay);
       return;
@@ -89,9 +98,9 @@ export function RevealOnView<T extends ElementType = "div">({
       // block taller than the screen).
       { rootMargin: "0px 0px -10% 0px" },
     );
-    observer.observe(element);
+    observer.observe(target);
     return () => observer.disconnect();
-  }, [loadDelay]);
+  }, [loadDelay, observe]);
 
   return (
     <Element

@@ -209,7 +209,13 @@ export default config({
   ui: {
     brand: { name: "El Camino Tattoos" },
     navigation: {
-      Shop: ["shopContact", "shopHours", "shopSocials", "shopSearch"],
+      Shop: [
+        "shopContact",
+        "shopHours",
+        "shopSocials",
+        "shopPromises",
+        "shopSearch",
+      ],
       Pages: [
         "pageHome",
         "pageArtists",
@@ -439,12 +445,21 @@ export default config({
       },
     }),
 
+    shopPromises: singleton({
+      label: "Promises",
+      path: "content/shop/promises",
+      format: { data: "yaml" },
+      schema: {
+        promises: fields.array(fields.text({ label: "Promise" }), {
+          label: "Shop promises",
+          description:
+            "Three short lines shown in a strip at the top of the footer, on every page.",
+          itemLabel: (props) => props.value || "Promise",
+        }),
+      },
+    }),
+
     pageHome: pageSingleton("Home", "home", {
-      promises: fields.array(fields.text({ label: "Promise" }), {
-        label: "Shop promises",
-        description: "Three short lines shown in a strip under the filmstrip.",
-        itemLabel: (props) => props.value || "Promise",
-      }),
       artists: fields.object(
         {
           eyebrow: fields.text({ label: "Eyebrow" }),

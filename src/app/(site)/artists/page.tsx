@@ -46,14 +46,11 @@ export default async function ArtistsPage() {
       )}
 
       {/* Two panels: for clients who don't know who to ask (the main
-          button), and for tattooers after a guest spot (a quieter one).
+          button), and for tattooers after a guest spot (a secondary one).
           Side by side from lg, rising in one after the other as they
           scroll into view. Copy from Pages → Artists in Keystatic. */}
       <RevealOnView className="closing-panels">
-        <section
-          aria-labelledby="match-heading"
-          className="closing-panel grain"
-        >
+        <section aria-labelledby="match-heading" className="closing-panel">
           {/* The crew's faces, overlapping: decorative, the cards above name them. */}
           {faces.length > 1 && (
             <div className="closing-panel__faces" aria-hidden="true">
@@ -84,7 +81,7 @@ export default async function ArtistsPage() {
         {guestPanel.heading && (
           <section
             aria-labelledby="guests-panel-heading"
-            className="closing-panel closing-panel--quiet"
+            className="closing-panel"
           >
             <NauticalStar className="closing-panel__star" />
             <h2 id="guests-panel-heading">{guestPanel.heading}</h2>
