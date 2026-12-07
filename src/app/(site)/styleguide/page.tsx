@@ -693,6 +693,7 @@ export default async function StyleGuidePage() {
             <strong>Something went wrong.</strong> We couldn&rsquo;t send your
             message. Please try again in a moment.
           </p>
+          {/* cSpell:ignore couldn */}
           <Button type="submit">Send</Button>
         </form>
       </Section>
@@ -949,7 +950,7 @@ export default async function StyleGuidePage() {
           Phone Menu (MenuIndex): a numbered index in the sans. Home, Artists,
           Portfolio and Contact are large; Aftercare and FAQ run small and
           inline beneath. The current page&rsquo;s number becomes a filled gold
-          tab and its label goes gold and semibold: shape and weight, not colour
+          tab and its label goes gold and semibold: shape and weight, not color
           alone. Then Book now, full width, and the shop&rsquo;s address, phone
           and socials (.menu-contact). Artists is current on the left, FAQ on
           the right.

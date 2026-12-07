@@ -466,8 +466,7 @@
     }
   }
 
-  /* Scroll conceal, reusable (page hero and artist photos; design ref:
-     Brightlight): the reverse of .scroll-reveal. The frame scrolls with the
+  /* Scroll conceal, reusable (page hero and artist photos;): the reverse of .scroll-reveal. The frame scrolls with the
      page while its content is held still on screen, so the frame's rounded
      lower edge rises over it until it's gone. The content is moved down
      exactly as far as the page has scrolled (a root scroll timeline, 1:1 up
@@ -498,6 +497,7 @@
     from {
       translate: 0 0;
     }
+
     to {
       translate: 0 2000px;
     }
@@ -507,6 +507,7 @@
     from {
       translate: 0 -100%;
     }
+
     to {
       translate: 0 0;
     }
@@ -1059,7 +1060,7 @@
     aspect-ratio: var(--ratio, 4 / 5);
     width: min(100%, 85svh * var(--ratio, 0.8));
 
-    @media (width >= 48rem) {
+    @media (width >=48rem) {
       width: min(60vw, 85svh * var(--ratio, 0.8));
     }
   }
@@ -1933,7 +1934,7 @@
       var(--enter-delay, 0ms) backwards;
   }
 
-  @media (width >= 64rem) {
+  @media (width >=64rem) {
     .site-nav,
     .site-header__actions {
       animation: enter-drop var(--duration-entrance-quick) var(--ease-out)
@@ -2242,6 +2243,7 @@
     transition: border-color var(--duration-entrance) var(--ease-out)
       var(--brush-delay, var(--reveal-base, 0ms));
   }
+
   .reveal-on-view[data-reveal="play"].faq-section > h2,
   .reveal-on-view[data-reveal="play"] .faq-question {
     animation: enter-fade-up var(--duration-entrance) var(--ease-out)
@@ -2405,6 +2407,7 @@
   from {
     clip-path: inset(0 0 100% 0 round var(--reveal-radius, 0));
   }
+
   to {
     clip-path: inset(0 0 0 0 round var(--reveal-radius, 0));
   }
@@ -2450,6 +2453,7 @@
     translate: 0 130%;
     clip-path: inset(-150% -10% 110% -10%);
   }
+
   to {
     translate: 0 0;
     clip-path: inset(-20% -10% -20% -10%);
@@ -2462,6 +2466,7 @@
       0 0 100% 0 round 0 0 var(--radius-feature) var(--radius-feature)
     );
   }
+
   to {
     clip-path: inset(0 0 0 0 round 0);
   }
@@ -2471,6 +2476,7 @@
   from {
     clip-path: inset(0 0 0 0 round 0);
   }
+
   to {
     clip-path: inset(
       0 0 100% 0 round 0 0 var(--radius-feature) var(--radius-feature)
