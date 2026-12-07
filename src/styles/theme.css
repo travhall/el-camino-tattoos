@@ -80,7 +80,7 @@
 
 /*
  * Corner radius (2026-11-25). Roles, not sizes: components pick a role, so
- * the whole site can be retuned here. Primitive steps (px): 4, 8, 12, 16, 24,
+ * the whole site can be returned here. Primitive steps (px): 4, 8, 12, 16, 24,
  * full. Nesting: an inner radius is the outer radius minus the padding
  * between them. Mirrored in Figma as Layout > radius/*.
  *   rounded-control  8   buttons, inputs, chips, small alerts, skip link

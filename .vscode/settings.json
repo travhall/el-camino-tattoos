@@ -1,3 +1,4 @@
 {
-  "cSpell.words": ["topbar"]
+  "cSpell.words": ["hanken", "topbar", "walkin"],
+  "css.lint.unknownAtRules": "ignore"
 }

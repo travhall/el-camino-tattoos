@@ -266,7 +266,7 @@
   /* Roll-over label (NavLink roll): the label and a gold Being caps copy
      share one clipped cell. Hover or focus slides the label up and out as
      the copy rises from below; the current page stays rolled, its change of
-     typeface the non-colour cue. Below lg the header's links are already
+     typeface the non-color cue. Below lg the header's links are already
      Being caps in the Menu panel, so there the copy is dropped and the label
      shows as is. */
   .nav-roll {
@@ -279,7 +279,7 @@
   }
 
   /* Same sans as the label, in gold and a weight heavier: the weight is the
-     non-colour cue for the current page, which stays rolled. */
+     non-color cue for the current page, which stays rolled. */
   .nav-roll__copy {
     @apply font-semibold text-accent-text;
     translate: 0 110%;
@@ -687,7 +687,7 @@
   }
 
   .piece-tile__media {
-    @apply relative aspect-[4/5] overflow-hidden rounded-media bg-surface;
+    @apply relative aspect-4/5 overflow-hidden rounded-media bg-surface;
   }
 
   .piece-tile__image {
@@ -701,9 +701,9 @@
   }
 
   /* Work photos (grid tiles, featured work, the homepage filmstrip) rest
-     warm-toned and turn true colour on hover or keyboard focus. Only where
-     hover exists: touch screens always show true colour. The lightbox and
-     piece page are always true colour. The tone is --photo-rest-filter:
+     warm-toned and turn true color on hover or keyboard focus. Only where
+     hover exists: touch screens always show true color. The lightbox and
+     piece page are always true color. The tone is --photo-rest-filter:
      desaturated with a touch of sepia, so black and grey work still shifts,
      sepia to neutral. */
   :root {
@@ -790,12 +790,12 @@
   /* Gold frame on card links (artist cards, Portfolio tiles, featured work,
      the homepage filmstrip): on hover or keyboard focus a 1px gold line
      draws around the photo clockwise from the top-left corner, following
-     the corner radius, and undraws when the pointer leaves. An overlay
+     the corner radius, and un-draws when the pointer leaves. An overlay
      above the photo (so the focus outline stays free), masked by a conic
      gradient whose angle (--frame-sweep, registered in globals.css)
      transitions from 0 to 360deg. It draws in with ease-in-out over
      --duration-slow, like a pen that starts and finishes gently, and
-     undraws faster (--duration-base, ease-out) so a passing pointer
+     un-draws faster (--duration-base, ease-out) so a passing pointer
      leaves no trail. Gold marks only what you can act on; static lines
      stay quiet. Reduced motion: the global rule makes the sweep instant. */
   :is(
@@ -894,7 +894,7 @@
   /* self-start: in the stretched row it would take the row's height and
      widen past its column to keep 3:4. */
   .artist-profile__photo {
-    @apply relative aspect-[3/4] self-start overflow-hidden rounded-feature;
+    @apply relative aspect-3/4 self-start overflow-hidden rounded-feature;
   }
 
   .artist-profile__actions {
@@ -955,7 +955,7 @@
   }
 
   .featured-work__media {
-    @apply relative aspect-[5/4] overflow-hidden rounded-media bg-surface;
+    @apply relative aspect-5/4 overflow-hidden rounded-media bg-surface;
   }
 
   .featured-work__image {
@@ -1283,7 +1283,7 @@
   /* Behind the label's text (isolate keeps it inside the chip), so the
      text is still what a click lands on. */
   .choice-chip::after {
-    @apply absolute -inset-x-px -inset-y-[5px] -z-10;
+    @apply absolute -inset-x-px -inset-y-1.25 -z-10;
     content: "";
   }
 
@@ -1637,11 +1637,11 @@
   }
 
   .hero__intro {
-    @apply max-w-[32.5rem] min-w-0 flex-[1_1_20rem] text-base text-pretty text-foreground;
+    @apply max-w-130 min-w-0 flex-[1_1_20rem] text-base text-pretty text-foreground;
   }
 
   .hero--home .hero__intro {
-    @apply max-w-[42.5rem] text-lg;
+    @apply max-w-170 text-lg;
   }
 
   .hero__actions {
@@ -1651,7 +1651,7 @@
   /* 3:4 portrait beside the text (420 x 560 in the design); a shorter 4:3
      crop under it on phones and tablets. */
   .hero__media {
-    @apply relative aspect-[4/3] overflow-hidden rounded-feature lg:aspect-[3/4];
+    @apply relative aspect-4/3 overflow-hidden rounded-feature lg:aspect-3/4;
   }
 
   /* First on phones, so the text scrolls up under the pinned photo
@@ -1909,7 +1909,7 @@
   }
 
   .artists-teaser__intro {
-    @apply max-w-[32.5rem] flex-1;
+    @apply max-w-130 flex-1;
   }
 
   /* Entrances. Load ones (header, hero) run from CSS alone as the page
